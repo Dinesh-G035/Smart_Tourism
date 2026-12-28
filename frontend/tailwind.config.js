@@ -1,40 +1,21 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065f46',
-          900: '#064e3b',
-        },
-        primary: {
-          50: '#f0fdf4',
-          500: '#16a34a',
-          600: '#15803d',
-          700: '#166534',
-        },
-        accent: {
-          50: '#fffbeb',
-          500: '#f59e0b',
-          600: '#d97706',
-        }
+        // slate and brand flip in dark mode (values in index.css); ink never flips
+        slate: Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((n) => [n, v(`slate-${n}`)])),
+        brand: { 50: v('brand-50'), 100: v('brand-100'), 200: v('brand-200'), 500: '#10b981', 600: v('brand-600'), 700: v('brand-700') },
+        surface: v('surface'),
+        ink: '#0f172a',
+        action: { DEFAULT: '#047857', dark: '#065f46' },
+        low: v('low'), moderate: v('moderate'), high: v('high'),
       },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
     },
   },
   plugins: [],
-}
+};

@@ -1,189 +1,40 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Compass, Mail, Lock, User, Phone, AlertCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import AuthShell from '../components/AuthShell';
+import WhatWeStore from '../components/WhatWeStore';
+import { Note } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
+import { errorText } from '../lib/crowd';
+
+const FIELDS = [['name', 'Name', { required: true, maxLength: 60, autoComplete: 'name' }], ['email', 'Email', { type: 'email', required: true, autoComplete: 'email' }], ['phone', 'Phone (optional)', { type: 'tel', maxLength: 20, autoComplete: 'tel' }],
+  ['password', 'Password, 6 or more characters', { type: 'password', required: true, minLength: 6, autoComplete: 'new-password' }], ['confirmPassword', 'Same password again', { type: 'password', required: true, autoComplete: 'new-password' }]];
 
 const Register = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-  });
-  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '', consent: false });
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-
   const { register } = useAuth();
   const navigate = useNavigate();
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-    setError('');
-  };
-
-  const handleSubmit = async (e) => {
+  const [params] = useSearchParams();
+  const next = params.get('redirect');
+  const submit = async (e) => {
     e.preventDefault();
-
-    if (!formData.name || !formData.email || !formData.password) {
-      setError('Please fill in all mandatory fields.');
-      return;
-    }
-
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters long.');
-      return;
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match.');
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-
-    try {
-      const data = await register(formData);
-      if (data.success) {
-        navigate('/dashboard');
-      }
-    } catch (err) {
-      console.error('Registration error:', err);
-      setError(err.response?.data?.message || 'Failed to register account');
-    } finally {
-      setLoading(false);
-    }
+    if (form.password !== form.confirmPassword) return setError('The two passwords are different');
+    setBusy(true); setError('');
+    try { await register(form); navigate(next?.startsWith('/') && !next.startsWith('//') ? next : '/dashboard'); } catch (x) { setError(errorText(x)); setBusy(false); }
+    return undefined;
   };
-
   return (
-    <div className="min-h-[85vh] flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-xl">
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white mx-auto shadow-md">
-            <Compass className="w-6 h-6" />
-          </div>
-          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            Create Tourist Account
-          </h2>
-          <p className="text-sm text-slate-500">
-            Join the smart tourism platform to save favorite destinations and plan safe visits
-          </p>
-        </div>
-
-        {error && (
-          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2 font-medium">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Full Name *</label>
-            <div className="relative">
-              <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                name="name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="e.g. Aravind Swamy"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Email Address *</label>
-            <div className="relative">
-              <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="email"
-                name="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="name@domain.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Phone Number (Optional)</label>
-            <div className="relative">
-              <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                placeholder="+91 98765 43210"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Password *</label>
-            <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="password"
-                name="password"
-                required
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="Minimum 6 characters"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Confirm Password *</label>
-            <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="password"
-                name="confirmPassword"
-                required
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                placeholder="Re-type your password"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-          >
-            {loading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            ) : (
-              <>
-                <span>Register Account</span>
-                <ArrowRight className="w-4 h-4" />
-              </>
-            )}
-          </button>
-        </form>
-
-        <div className="text-center pt-2 text-xs text-slate-500">
-          Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-700">
-            Sign In Here
-          </Link>
-        </div>
-      </div>
-    </div>
+    <AuthShell title="Create an account" photo="/places/hero-3.jpg" place="Shore Temple, Mahabalipuram">
+      <form onSubmit={submit} className="space-y-4">
+        {FIELDS.map(([k, t, p]) => <label key={k} className="block"><span className="label">{t}</span><input name={k} {...p} value={form[k]} onChange={(e) => { setError(''); setForm({ ...form, [k]: e.target.value }); }} className="field" /></label>)}
+        <WhatWeStore />
+        <label className="flex items-start gap-3 text-sm text-slate-700 min-h-[44px]"><input type="checkbox" required checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5 w-5 h-5 shrink-0 accent-[#047857]" />I agree to my details being used this way. I can delete them any time.</label>
+        <Note>{error}</Note>
+        <button type="submit" disabled={busy} className="btn w-full !min-h-[52px]">{busy ? 'Creating…' : 'Create account'}</button>
+      </form>
+      <p className="text-sm text-slate-600">Have an account? <Link to={`/login${next ? `?redirect=${encodeURIComponent(next)}` : ''}`} className="inline-flex items-center min-h-[40px] font-semibold text-brand-600">Sign in</Link></p>
+    </AuthShell>
   );
 };
-
 export default Register;

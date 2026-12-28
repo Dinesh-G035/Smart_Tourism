@@ -1,16 +1,18 @@
 {
   "name": "smart-tourism-root",
   "version": "1.0.0",
-  "description": "AI-Based Smart Tourism Management System for Crowd Prediction and Tourist Safety (Review 0 - 30% Foundation)",
+  "description": "Crowd forecasting and tourist safety for Tamil Nadu (Flask, SQLite, PyTorch LSTM, React)",
   "private": true,
   "scripts": {
-    "install:all": "npm install --prefix backend && npm install --prefix frontend",
-    "seed": "npm run seed --prefix backend",
-    "server": "npm start --prefix backend",
-    "client": "npm run dev --prefix frontend"
+    "setup": "cd server && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu && cd ../frontend && npm install",
+    "seed": "cd server && .venv/bin/python seed.py",
+    "server": "cd server && .venv/bin/python app.py",
+    "client": "npm run dev --prefix frontend",
+    "test": "cd server && .venv/bin/python -m pytest -q"
   },
   "keywords": [
-    "mern",
+    "flask",
+    "lstm",
     "smart-tourism",
     "crowd-prediction",
     "tamil-nadu-tourism",

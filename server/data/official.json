@@ -1,0 +1,1076 @@
+{
+ "checked": "2026-12-28",
+ "places": {
+  "Group of Monuments at Mahabalipuram": {
+   "what": "Ticketed monuments",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2022-23",
+     "domestic": 1507208,
+     "foreign": 28033,
+     "count": 1535241
+    },
+    {
+     "period": "2023-24",
+     "domestic": 1212022,
+     "foreign": 44943,
+     "count": 1256965
+    },
+    {
+     "period": "2024-25",
+     "domestic": 967048,
+     "foreign": 41416,
+     "count": 1008464
+    },
+    {
+     "period": "2025-26",
+     "domestic": 1136220,
+     "foreign": 50756,
+     "count": 1186976
+    }
+   ]
+  },
+  "Nilgiri Mountain Railway & Ooty": {
+   "what": "Ooty boat house",
+   "source": "Tamil Nadu Tourism Policy Notes 2024-25 to 2026-27",
+   "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tourism_e_pn_2026_27.pdf",
+   "years": [
+    {
+     "period": "2023-24",
+     "domestic": null,
+     "foreign": null,
+     "count": 2439000
+    },
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 2254000
+    },
+    {
+     "period": "2025-26",
+     "domestic": null,
+     "foreign": null,
+     "count": 1936576
+    }
+   ]
+  },
+  "Kodaikanal Star Lake & Coakers Walk": {
+   "what": "Kodaikanal boat house",
+   "source": "Tamil Nadu Tourism Policy Notes 2024-25 to 2026-27",
+   "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tourism_e_pn_2026_27.pdf",
+   "years": [
+    {
+     "period": "2023-24",
+     "domestic": null,
+     "foreign": null,
+     "count": 867000
+    },
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 667000
+    },
+    {
+     "period": "2025-26",
+     "domestic": null,
+     "foreign": null,
+     "count": 592044
+    }
+   ]
+  },
+  "Mudumalai Tiger Reserve & Wildlife Sanctuary": {
+   "what": "Mudumalai Tiger Reserve",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 277419
+    }
+   ]
+  },
+  "Hogenakkal Waterfalls": {
+   "what": "Hogenakkal falls",
+   "source": "Lok Sabha starred question 118, 27 July 2026",
+   "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS118_M5foRm.pdf",
+   "years": [
+    {
+     "period": "2023",
+     "domestic": null,
+     "foreign": null,
+     "count": 1761400
+    },
+    {
+     "period": "2024",
+     "domestic": null,
+     "foreign": null,
+     "count": 1286970
+    },
+    {
+     "period": "2025",
+     "domestic": null,
+     "foreign": null,
+     "count": 1651540
+    }
+   ]
+  },
+  "Government Botanical Garden": {
+   "what": "Botanical Garden",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 5977139
+    }
+   ]
+  },
+  "Doddabetta": {
+   "what": "Doddabetta",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 1451010
+    }
+   ]
+  },
+  "Government Rose Garden, Ooty": {
+   "what": "Rose Garden",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 706967
+    }
+   ]
+  },
+  "Ooty Lake": {
+   "what": "Ooty Lake",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 2244808
+    }
+   ]
+  },
+  "Pykara Falls and Lake": {
+   "what": "Pykara Waterfalls",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 677499
+    }
+   ]
+  },
+  "Sim's Park, Coonoor": {
+   "what": "Sim's Park",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 453056
+    }
+   ]
+  },
+  "Dolphin's Nose, Coonoor": {
+   "what": "Dolphin's Nose and Lamb's Rock",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 440833
+    }
+   ]
+  },
+  "Catherine Falls": {
+   "what": "St. Catherine Falls",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 60087
+    }
+   ]
+  },
+  "Avalanche Lake": {
+   "what": "Avalanche",
+   "source": "Nilgiris District Statistical Handbook 2024-25, table 34.1",
+   "url": "https://cdn.s3waas.gov.in/s339461a19e9eddfb385ea76b26521ea48/uploads/2026/07/17842881578409.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 83887
+    }
+   ]
+  },
+  "Yercaud": {
+   "what": "Yercaud boat house",
+   "source": "Tamil Nadu Tourism Policy Notes 2024-25 to 2026-27",
+   "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tourism_e_pn_2026_27.pdf",
+   "years": [
+    {
+     "period": "2023-24",
+     "domestic": null,
+     "foreign": null,
+     "count": 586000
+    },
+    {
+     "period": "2024-25",
+     "domestic": null,
+     "foreign": null,
+     "count": 598000
+    },
+    {
+     "period": "2025-26",
+     "domestic": null,
+     "foreign": null,
+     "count": 609000
+    }
+   ]
+  },
+  "Pichavaram Mangrove Forest": {
+   "what": "Pichavaram boat house",
+   "source": "Tamil Nadu Tourism Policy Notes 2024-25 to 2026-27",
+   "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tourism_e_pn_2026_27.pdf",
+   "years": [
+    {
+     "period": "2025-26",
+     "domestic": null,
+     "foreign": null,
+     "count": 274000
+    }
+   ]
+  },
+  "Muttukadu Boat House": {
+   "what": "Muttukadu boat house",
+   "source": "Tamil Nadu Tourism Policy Notes 2024-25 to 2026-27",
+   "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tourism_e_pn_2026_27.pdf",
+   "years": [
+    {
+     "period": "2025-26",
+     "domestic": null,
+     "foreign": null,
+     "count": 229745
+    }
+   ]
+  },
+  "Gingee Fort": {
+   "what": "Gingee Fort",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": 149329,
+     "foreign": 1411,
+     "count": 150740
+    },
+    {
+     "period": "2025-26",
+     "domestic": 175681,
+     "foreign": 1836,
+     "count": 177517
+    }
+   ]
+  },
+  "Thirumayam Fort": {
+   "what": "Thirumayam Fort",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": 90100,
+     "foreign": 990,
+     "count": 91090
+    },
+    {
+     "period": "2025-26",
+     "domestic": 92367,
+     "foreign": 1056,
+     "count": 93423
+    }
+   ]
+  },
+  "Vattakottai Fort": {
+   "what": "Vattakottai Fort",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": 99669,
+     "foreign": 366,
+     "count": 100035
+    },
+    {
+     "period": "2025-26",
+     "domestic": 79290,
+     "foreign": 332,
+     "count": 79622
+    }
+   ]
+  },
+  "Fort St. George": {
+   "what": "Fort St. George",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": 24664,
+     "foreign": 7313,
+     "count": 31977
+    },
+    {
+     "period": "2025-26",
+     "domestic": 29876,
+     "foreign": 7286,
+     "count": 37162
+    }
+   ]
+  },
+  "Sittanavasal Rock-Cut Jain Temple": {
+   "what": "Sittannavasal rock-cut Jain temple",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": 44538,
+     "foreign": 173,
+     "count": 44711
+    },
+    {
+     "period": "2025-26",
+     "domestic": 41791,
+     "foreign": 172,
+     "count": 41963
+    }
+   ]
+  },
+  "Dindigul Fort": {
+   "what": "Dindigul Fort",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": 36711,
+     "foreign": 241,
+     "count": 36952
+    },
+    {
+     "period": "2025-26",
+     "domestic": 27414,
+     "foreign": 286,
+     "count": 27700
+    }
+   ]
+  },
+  "Tiger Cave": {
+   "what": "Tiger-headed rock-cut cave, Saluvankuppam",
+   "source": "Archaeological Survey of India, in the Ministry of Tourism data compendiums",
+   "url": "https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf",
+   "years": [
+    {
+     "period": "2024-25",
+     "domestic": 42684,
+     "foreign": 1324,
+     "count": 44008
+    },
+    {
+     "period": "2025-26",
+     "domestic": 50281,
+     "foreign": 1888,
+     "count": 52169
+    }
+   ]
+  }
+ },
+ "districts": {
+  "source": "Statistical Handbook of Tamil Nadu 2022-23, table 40.3",
+  "url": "https://des.tn.gov.in/sites/default/files/2025-07/40.TOURISM.pdf",
+  "period": "2022",
+  "counts": {
+   "Ariyalur": {
+    "domestic": 231416,
+    "foreign": 1505,
+    "count": 232921
+   },
+   "Chengalpattu": {
+    "domestic": 7376285,
+    "foreign": 42231,
+    "count": 7418516
+   },
+   "Chennai": {
+    "domestic": 14818855,
+    "foreign": 145099,
+    "count": 14963954
+   },
+   "Coimbatore": {
+    "domestic": 13666295,
+    "foreign": 1718,
+    "count": 13668013
+   },
+   "Cuddalore": {
+    "domestic": 1733487,
+    "foreign": 53,
+    "count": 1733540
+   },
+   "Dharmapuri": {
+    "domestic": 4165467,
+    "foreign": 0,
+    "count": 4165467
+   },
+   "Dindigul": {
+    "domestic": 10781568,
+    "foreign": 35,
+    "count": 10781603
+   },
+   "Erode": {
+    "domestic": 7259096,
+    "foreign": 320,
+    "count": 7259416
+   },
+   "Kallakurichi": {
+    "domestic": 276997,
+    "foreign": 0,
+    "count": 276997
+   },
+   "Kancheepuram": {
+    "domestic": 1261048,
+    "foreign": 3011,
+    "count": 1264059
+   },
+   "Kanyakumari": {
+    "domestic": 16629482,
+    "foreign": 2502,
+    "count": 16631984
+   },
+   "Karur": {
+    "domestic": 1383243,
+    "foreign": 0,
+    "count": 1383243
+   },
+   "Krishnagiri": {
+    "domestic": 2033528,
+    "foreign": 0,
+    "count": 2033528
+   },
+   "Madurai": {
+    "domestic": 15839414,
+    "foreign": 16637,
+    "count": 15856051
+   },
+   "Mayiladuthurai": {
+    "domestic": 683668,
+    "foreign": 585,
+    "count": 684253
+   },
+   "Nagapattinam": {
+    "domestic": 694940,
+    "foreign": 1562,
+    "count": 696502
+   },
+   "Namakkal": {
+    "domestic": 1473160,
+    "foreign": 100,
+    "count": 1473260
+   },
+   "Nilgiris": {
+    "domestic": 11668218,
+    "foreign": 666,
+    "count": 11668884
+   },
+   "Perambalur": {
+    "domestic": 356010,
+    "foreign": 0,
+    "count": 356010
+   },
+   "Pudukkottai": {
+    "domestic": 2021792,
+    "foreign": 227,
+    "count": 2022019
+   },
+   "Ramanathapuram": {
+    "domestic": 18335979,
+    "foreign": 293,
+    "count": 18336272
+   },
+   "Ranipet": {
+    "domestic": 1337098,
+    "foreign": 7,
+    "count": 1337105
+   },
+   "Salem": {
+    "domestic": 8945430,
+    "foreign": 13,
+    "count": 8945443
+   },
+   "Sivaganga": {
+    "domestic": 881903,
+    "foreign": 0,
+    "count": 881903
+   },
+   "Tenkasi": {
+    "domestic": 1175188,
+    "foreign": 82,
+    "count": 1175270
+   },
+   "Thanjavur": {
+    "domestic": 6254107,
+    "foreign": 30028,
+    "count": 6284135
+   },
+   "Theni": {
+    "domestic": 3763132,
+    "foreign": 24,
+    "count": 3763156
+   },
+   "Thoothukudi": {
+    "domestic": 8886946,
+    "foreign": 536,
+    "count": 8887482
+   },
+   "Tiruchirappalli": {
+    "domestic": 20365852,
+    "foreign": 76541,
+    "count": 20442393
+   },
+   "Tirunelveli": {
+    "domestic": 1387605,
+    "foreign": 200,
+    "count": 1387805
+   },
+   "Tirupattur": {
+    "domestic": 982440,
+    "foreign": 0,
+    "count": 982440
+   },
+   "Tiruppur": {
+    "domestic": 2515793,
+    "foreign": 57,
+    "count": 2515850
+   },
+   "Tiruvallur": {
+    "domestic": 9744541,
+    "foreign": 1413,
+    "count": 9745954
+   },
+   "Tiruvannamalai": {
+    "domestic": 9804571,
+    "foreign": 1221,
+    "count": 9805792
+   },
+   "Thiruvarur": {
+    "domestic": 6116361,
+    "foreign": 534,
+    "count": 6116895
+   },
+   "Vellore": {
+    "domestic": 624594,
+    "foreign": 79390,
+    "count": 703984
+   },
+   "Viluppuram": {
+    "domestic": 1823070,
+    "foreign": 549,
+    "count": 1823619
+   },
+   "Virudhunagar": {
+    "domestic": 1286267,
+    "foreign": 0,
+    "count": 1286267
+   }
+  }
+ },
+ "state": {
+  "source": "Lok Sabha starred question 118, 27 July 2026; Statistical Handbook of Tamil Nadu 2022-23",
+  "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS118_M5foRm.pdf",
+  "years": [
+   {
+    "year": 2019,
+    "domestic": 494864957,
+    "foreign": 6866209
+   },
+   {
+    "year": 2020,
+    "domestic": 140651241,
+    "foreign": 1228323
+   },
+   {
+    "year": 2021,
+    "domestic": 115336719,
+    "foreign": 57622
+   },
+   {
+    "year": 2022,
+    "domestic": 218584846,
+    "foreign": 407139
+   },
+   {
+    "year": 2023,
+    "domestic": 286011515,
+    "foreign": 1174899
+   },
+   {
+    "year": 2024,
+    "domestic": 306842014,
+    "foreign": 1161302
+   },
+   {
+    "year": 2025,
+    "domestic": 362978487,
+    "foreign": 1687465
+   }
+  ]
+ },
+ "calendar": {
+  "holidays": [
+   {
+    "date": "2025-01-01",
+    "name": "New Year's Day",
+    "festival": false
+   },
+   {
+    "date": "2025-01-14",
+    "name": "Pongal",
+    "festival": true
+   },
+   {
+    "date": "2025-01-15",
+    "name": "Thiruvalluvar Day",
+    "festival": false
+   },
+   {
+    "date": "2025-01-16",
+    "name": "Uzhavar Thirunal",
+    "festival": false
+   },
+   {
+    "date": "2025-01-26",
+    "name": "Republic Day",
+    "festival": false
+   },
+   {
+    "date": "2025-02-11",
+    "name": "Thai Poosam",
+    "festival": true
+   },
+   {
+    "date": "2025-03-30",
+    "name": "Telugu New Year",
+    "festival": false
+   },
+   {
+    "date": "2025-03-31",
+    "name": "Ramzan",
+    "festival": false
+   },
+   {
+    "date": "2025-04-10",
+    "name": "Mahaveer Jayanthi",
+    "festival": false
+   },
+   {
+    "date": "2025-04-14",
+    "name": "Tamil New Year",
+    "festival": true
+   },
+   {
+    "date": "2025-04-18",
+    "name": "Good Friday",
+    "festival": false
+   },
+   {
+    "date": "2025-05-01",
+    "name": "May Day",
+    "festival": false
+   },
+   {
+    "date": "2025-06-07",
+    "name": "Bakrid",
+    "festival": false
+   },
+   {
+    "date": "2025-07-06",
+    "name": "Muharram",
+    "festival": false
+   },
+   {
+    "date": "2025-08-15",
+    "name": "Independence Day",
+    "festival": false
+   },
+   {
+    "date": "2025-08-16",
+    "name": "Krishna Jayanthi",
+    "festival": true
+   },
+   {
+    "date": "2025-08-27",
+    "name": "Vinayakar Chathurthi",
+    "festival": true
+   },
+   {
+    "date": "2025-09-05",
+    "name": "Milad-un-Nabi",
+    "festival": false
+   },
+   {
+    "date": "2025-10-01",
+    "name": "Ayutha Pooja",
+    "festival": true
+   },
+   {
+    "date": "2025-10-02",
+    "name": "Gandhi Jayanthi",
+    "festival": false
+   },
+   {
+    "date": "2025-10-02",
+    "name": "Vijaya Dasami",
+    "festival": true
+   },
+   {
+    "date": "2025-10-20",
+    "name": "Deepavali",
+    "festival": true
+   },
+   {
+    "date": "2025-12-25",
+    "name": "Christmas",
+    "festival": false
+   },
+   {
+    "date": "2026-01-01",
+    "name": "New Year's Day",
+    "festival": false
+   },
+   {
+    "date": "2026-01-15",
+    "name": "Pongal",
+    "festival": true
+   },
+   {
+    "date": "2026-01-16",
+    "name": "Thiruvalluvar Day",
+    "festival": false
+   },
+   {
+    "date": "2026-01-17",
+    "name": "Uzhavar Thirunal",
+    "festival": false
+   },
+   {
+    "date": "2026-01-26",
+    "name": "Republic Day",
+    "festival": false
+   },
+   {
+    "date": "2026-02-01",
+    "name": "Thai Poosam",
+    "festival": true
+   },
+   {
+    "date": "2026-03-19",
+    "name": "Telugu New Year",
+    "festival": false
+   },
+   {
+    "date": "2026-03-21",
+    "name": "Ramzan",
+    "festival": false
+   },
+   {
+    "date": "2026-03-31",
+    "name": "Mahaveer Jayanthi",
+    "festival": false
+   },
+   {
+    "date": "2026-04-03",
+    "name": "Good Friday",
+    "festival": false
+   },
+   {
+    "date": "2026-04-14",
+    "name": "Tamil New Year",
+    "festival": true
+   },
+   {
+    "date": "2026-05-01",
+    "name": "May Day",
+    "festival": false
+   },
+   {
+    "date": "2026-05-28",
+    "name": "Bakrid",
+    "festival": false
+   },
+   {
+    "date": "2026-06-26",
+    "name": "Muharram",
+    "festival": false
+   },
+   {
+    "date": "2026-08-15",
+    "name": "Independence Day",
+    "festival": false
+   },
+   {
+    "date": "2026-08-26",
+    "name": "Milad-un-Nabi",
+    "festival": false
+   },
+   {
+    "date": "2026-09-04",
+    "name": "Krishna Jayanthi",
+    "festival": true
+   },
+   {
+    "date": "2026-09-14",
+    "name": "Vinayakar Chathurthi",
+    "festival": true
+   },
+   {
+    "date": "2026-10-02",
+    "name": "Gandhi Jayanthi",
+    "festival": false
+   },
+   {
+    "date": "2026-10-19",
+    "name": "Ayutha Pooja",
+    "festival": true
+   },
+   {
+    "date": "2026-10-20",
+    "name": "Vijaya Dasami",
+    "festival": true
+   },
+   {
+    "date": "2026-11-08",
+    "name": "Deepavali",
+    "festival": true
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Christmas",
+    "festival": false
+   },
+   {
+    "date": "2027-01-01",
+    "name": "New Year's Day",
+    "festival": false
+   },
+   {
+    "date": "2027-01-15",
+    "name": "Pongal",
+    "festival": true
+   },
+   {
+    "date": "2027-01-16",
+    "name": "Thiruvalluvar Day",
+    "festival": false
+   },
+   {
+    "date": "2027-01-17",
+    "name": "Uzhavar Thirunal",
+    "festival": false
+   },
+   {
+    "date": "2027-01-22",
+    "name": "Thai Poosam",
+    "festival": true
+   },
+   {
+    "date": "2027-01-26",
+    "name": "Republic Day",
+    "festival": false
+   },
+   {
+    "date": "2027-03-10",
+    "name": "Ramzan",
+    "festival": false
+   },
+   {
+    "date": "2027-03-26",
+    "name": "Good Friday",
+    "festival": false
+   },
+   {
+    "date": "2027-04-07",
+    "name": "Telugu New Year",
+    "festival": false
+   },
+   {
+    "date": "2027-04-14",
+    "name": "Tamil New Year",
+    "festival": true
+   },
+   {
+    "date": "2027-04-19",
+    "name": "Mahaveer Jayanthi",
+    "festival": false
+   },
+   {
+    "date": "2027-05-01",
+    "name": "May Day",
+    "festival": false
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Bakrid",
+    "festival": false
+   },
+   {
+    "date": "2027-06-15",
+    "name": "Muharram",
+    "festival": false
+   },
+   {
+    "date": "2027-08-15",
+    "name": "Independence Day",
+    "festival": false
+   },
+   {
+    "date": "2027-08-15",
+    "name": "Milad-un-Nabi",
+    "festival": false
+   },
+   {
+    "date": "2027-08-25",
+    "name": "Krishna Jayanthi",
+    "festival": true
+   },
+   {
+    "date": "2027-09-04",
+    "name": "Vinayakar Chathurthi",
+    "festival": true
+   },
+   {
+    "date": "2027-10-02",
+    "name": "Gandhi Jayanthi",
+    "festival": false
+   },
+   {
+    "date": "2027-10-08",
+    "name": "Ayutha Pooja",
+    "festival": true
+   },
+   {
+    "date": "2027-10-09",
+    "name": "Vijaya Dasami",
+    "festival": true
+   },
+   {
+    "date": "2027-10-28",
+    "name": "Deepavali",
+    "festival": true
+   },
+   {
+    "date": "2027-12-25",
+    "name": "Christmas",
+    "festival": false
+   }
+  ],
+  "holidaySources": {
+   "2025": "G.O. Ms. No. 792, 22 November 2024 (gazette)",
+   "2026": "G.O. Ms. No. 708, 11 November 2025 (gazette)",
+   "2027": "G.O. Ms. No. 613, 6 October 2026, as listed by greytHR"
+  },
+  "festivals": [
+   {
+    "name": "Chithirai festival",
+    "district": "Madurai",
+    "first": "2025-04-29",
+    "last": "2025-05-12",
+    "source": "press reports"
+   },
+   {
+    "name": "Chithirai festival",
+    "district": "Madurai",
+    "first": "2026-04-19",
+    "last": "2026-05-01",
+    "source": "press reports"
+   }
+  ],
+  "school": [
+   {
+    "name": "Half-yearly school holidays",
+    "first": "2024-12-24",
+    "last": "2025-01-01"
+   },
+   {
+    "name": "Summer school holidays",
+    "first": "2025-04-25",
+    "last": "2025-06-01"
+   },
+   {
+    "name": "Quarterly school holidays",
+    "first": "2025-09-27",
+    "last": "2025-10-05"
+   },
+   {
+    "name": "Half-yearly school holidays",
+    "first": "2025-12-24",
+    "last": "2026-01-04"
+   },
+   {
+    "name": "Summer school holidays",
+    "first": "2026-04-17",
+    "last": "2026-05-31"
+   },
+   {
+    "name": "Quarterly school holidays",
+    "first": "2026-09-26",
+    "last": "2026-10-04"
+   },
+   {
+    "name": "Half-yearly school holidays",
+    "first": "2026-12-24",
+    "last": "2027-01-03"
+   },
+   {
+    "name": "Summer school holidays",
+    "first": "2027-04-25",
+    "last": "2027-05-31"
+   }
+  ],
+  "schoolSource": "news reports of the school calendar; check with the School Education Department"
+ }
+}

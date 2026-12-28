@@ -1,0 +1,1556 @@
+{
+ "about": "Opening hours that were found, each with its source. Read on 28 December 2026. closed: 0 is Monday. The zoo and Guindy closing days are from OpenStreetMap.",
+ "hours": {
+  "Q7517208": {
+   "name": "Sim's Park, Coonoor",
+   "hours": "09:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/ooty/sims-park"
+  },
+  "Q5589082": {
+   "name": "Government Rose Garden, Ooty",
+   "hours": "07:30-18:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/ooty/rose-garden"
+  },
+  "Q336749": {
+   "name": "Doddabetta",
+   "hours": "07:00-17:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/ooty/doddabetta-peak"
+  },
+  "Q976405": {
+   "name": "Government Botanical Garden",
+   "hours": "07:00-18:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/ooty/government-botanical-gardens"
+  },
+  "Q2253205": {
+   "name": "Vedanthangal Bird Sanctuary",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/vedanthangal-bird-sanctuary"
+  },
+  "Q1146547": {
+   "name": "Thiruvalluvar Statue",
+   "hours": "08:00-16:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanniyakumari/thiruvalluvar-statue"
+  },
+  "Q5210095": {
+   "name": "DakshinaChitra",
+   "hours": "10:00-18:00",
+   "closed": "1",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/dakshinachitra-museum"
+  },
+  "Q10951668": {
+   "name": "Samayapuram Mariamman Temple",
+   "hours": "05:30-21:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/tiruchirappalli/samayapuram-mariamman-temple"
+  },
+  "Q2671548": {
+   "name": "Ranganathaswamy Temple, Srirangam",
+   "hours": "09:00-12:00,13:15-18:00,18:45-21:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/tiruchirappalli/sri-ranganathaswamy-temple"
+  },
+  "Q1438739": {
+   "name": "Fort St. George",
+   "hours": "09:00-17:00",
+   "closed": "4",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/fort-st-george"
+  },
+  "Q137410047": {
+   "name": "Fort St. George Museum",
+   "hours": "09:00-17:00",
+   "closed": "4",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/fort-st-george"
+  },
+  "Q14565670": {
+   "name": "Ramanathaswamy Temple",
+   "hours": "05:00-13:00,15:00-21:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/rameswaram/sri-ramanathaswamy-temple"
+  },
+  "Q3437182": {
+   "name": "Airavatesvara Temple",
+   "hours": "08:00-12:00,16:00-20:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/thanjavur/airavatesvara-temple"
+  },
+  "Q1144279": {
+   "name": "Shore Temple",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/shore-temple"
+  },
+  "Q5269312": {
+   "name": "Dharmaraja Ratha",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/the-pancha-rathas"
+  },
+  "Q5305938": {
+   "name": "Draupadi Ratha",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/the-pancha-rathas"
+  },
+  "Q17062524": {
+   "name": "Nakula Sahadeva Ratha",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/the-pancha-rathas"
+  },
+  "Q4791597": {
+   "name": "Arjuna Ratha",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/the-pancha-rathas"
+  },
+  "Q4901753": {
+   "name": "Bhima Ratha",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/the-pancha-rathas"
+  },
+  "Q17053330": {
+   "name": "Ganesha Ratha",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/the-pancha-rathas"
+  },
+  "Q1753664": {
+   "name": "Descent of the Ganges",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/arjunas-penance"
+  },
+  "Q24192141": {
+   "name": "Krishna's Butterball",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/krishnas-butter-ball"
+  },
+  "Q24738391": {
+   "name": "Mahishasuramardini Mandapa",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/mahishasuramardini-cave-temple"
+  },
+  "Q15265273": {
+   "name": "Panchapandava Cave Temple",
+   "hours": "06:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/pancha-pandava-mandapam"
+  },
+  "Q4991977": {
+   "name": "Tiger Cave",
+   "hours": "07:00-19:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/tiger-cave"
+  },
+  "Q7915405": {
+   "name": "Varaha Cave Temple",
+   "hours": "09:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/mamallapuram/varaha-cave-temple"
+  },
+  "Q1587164": {
+   "name": "Kapaleeshwarar Temple",
+   "hours": "05:30-12:30,16:00-21:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/kapaleeswarar-temple"
+  },
+  "Q2728976": {
+   "name": "Kailasanathar Temple, Kanchipuram",
+   "hours": "09:00-12:30,16:00-18:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/kailasanatha-temple"
+  },
+  "Q2738610": {
+   "name": "Kamakshi Amman Temple",
+   "hours": "05:30-12:15,16:00-20:15",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/kamatchi-amman-temple"
+  },
+  "Q7915397": {
+   "name": "Varadharaja Perumal Temple",
+   "hours": "06:00-12:00,16:00-21:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/sri-varadharaja-perumal-temple"
+  },
+  "Q3522369": {
+   "name": "Ekambareswarar Temple",
+   "hours": "06:00-12:30,16:00-20:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/ekambareswarar-temple"
+  },
+  "Q12976736": {
+   "name": "Ulagalantha Perumal Temple, Kanchipuram",
+   "hours": "06:00-12:00,16:00-20:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/sri-ulagalantha-perumal-temple"
+  },
+  "Q97479670": {
+   "name": "Vaikunta Perumal Temple",
+   "hours": "06:00-12:00,16:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/sri-vaikunta-perumal-temple"
+  },
+  "Q24937414": {
+   "name": "Adikesava Perumal temple, Sriperumpudur",
+   "hours": "05:30-12:00,15:30-20:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/sriperumbudur"
+  },
+  "Q24937086": {
+   "name": "Vallakottai Subramaniyaswami temple",
+   "hours": "06:00-13:00,16:00-20:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/vallakottai-murugan-temple"
+  },
+  "Q3534509": {
+   "name": "Padmanabhapuram Palace",
+   "hours": "09:00-12:30,14:00-16:30",
+   "closed": "0",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanniyakumari/padmanabhapuram-palace"
+  },
+  "Q12681046": {
+   "name": "Chitharal Jain Monuments",
+   "hours": "08:00-16:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanniyakumari/chitharal-jain-monuments"
+  },
+  "Q7917189": {
+   "name": "Vattakottai Fort",
+   "hours": "08:00-16:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanniyakumari/vattakottai-fort"
+  },
+  "Q131394980": {
+   "name": "Gandhi Mandapam, Kanyakumari",
+   "hours": "10:00-16:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanniyakumari/gandhi-memorial"
+  },
+  "Q15708023": {
+   "name": "Kanyakumari Bhagavathy Amman",
+   "hours": "03:30-12:30,16:00-20:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/kanniyakumari/kumari-amman-temple"
+  },
+  "Q7309131": {
+   "name": "Chennai Rail Museum",
+   "hours": "10:00-18:00",
+   "closed": "0",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/chennai-rail-museum"
+  },
+  "Q4916535": {
+   "name": "Birla Planetarium",
+   "hours": "10:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/bm-birla-planetarium"
+  },
+  "Q647587": {
+   "name": "Arignar Anna Zoological Park",
+   "hours": "09:00-17:00",
+   "closed": "1",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/arignar-anna-zoological-park"
+  },
+  "Q648548": {
+   "name": "Guindy National Park",
+   "hours": "09:30-17:40",
+   "closed": "1",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/guindy-national-park"
+  },
+  "Q14772349": {
+   "name": "Mettur Dam",
+   "hours": "08:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/mettur-dam"
+  },
+  "Q4901532": {
+   "name": "Bhavanisagar Dam",
+   "hours": "09:00-18:30",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore/bhavani-sagar-dam"
+  },
+  "Q13160542": {
+   "name": "Marudhamalai",
+   "hours": "06:00-13:00,16:00-19:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore/marudhamalai-temple"
+  },
+  "Q7171115": {
+   "name": "Perur Pateeswarar Temple",
+   "hours": "06:15-13:00,16:00-21:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore/perur-pateeswarar-temple"
+  },
+  "Q12977948": {
+   "name": "Samanar Hills",
+   "hours": "06:30-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/madurai/samanar-hills"
+  },
+  "Q11737306": {
+   "name": "St. Mary's Cathedral, Madurai",
+   "hours": "07:00-19:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/madurai/st-marys-cathedral"
+  },
+  "Q7710416": {
+   "name": "Thanjavur Maratha Palace",
+   "hours": "09:00-18:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/thanjavur/thanjavur-palace"
+  },
+  "Q111939570": {
+   "name": "Dr. A.P.J. Abdul Kalam Memorial",
+   "hours": "10:00-17:00",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/rameswaram/dr-apj-abdul-kalam-memorial"
+  },
+  "Q1854285": {
+   "name": "Pamban Bridge",
+   "hours": "00:00-23:59",
+   "closed": "",
+   "source": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/tamil-nadu/rameswaram/pamban-bridge"
+  },
+  "Q29026064": {
+   "name": "Adiyogi Shiva statue",
+   "hours": "06:00-20:00",
+   "closed": "",
+   "source": "Isha Foundation",
+   "url": "https://isha.sadhguru.org/in/en/center/isha-yoga-center-coimbatore/accomodation"
+  },
+  "Q3043083": {
+   "name": "Madras Crocodile Bank Trust",
+   "hours": "08:30-17:30",
+   "closed": "0",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q3536763": {
+   "name": "Government Museum, Chennai",
+   "hours": "10:30-18:30",
+   "closed": "4",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q733577": {
+   "name": "San Thome Basilica",
+   "hours": "06:00-21:00",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q3534110": {
+   "name": "Dindigul Fort",
+   "hours": "09:00-15:00",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q5526641": {
+   "name": "Gass Forest Museum",
+   "hours": "09:00-17:00",
+   "closed": "5,6",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q12984495": {
+   "name": "Kasi Viswanathar temple, Tenkasi",
+   "hours": "06:00-12:00,16:00-20:30",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q4767371": {
+   "name": "Anna Nagar Tower Park",
+   "hours": "05:00-21:00",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q189141": {
+   "name": "St. Andrew's Church, Chennai",
+   "hours": "10:00-18:00",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q6968765": {
+   "name": "Natesan Park",
+   "hours": "08:00-20:00",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q12976494": {
+   "name": "Pasupateeswarar Temple, Karur",
+   "hours": "06:00-12:00,16:00-20:00",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "Q28154197": {
+   "name": "Kallazhagar Temple",
+   "hours": "06:00-12:00,16:00-21:00",
+   "closed": "",
+   "source": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  }
+ },
+ "photos": {
+  "Q1587164": {
+   "name": "Kapaleeshwarar Temple",
+   "old": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/A_Old_House_at_Kapaleeshwarar_Temple_East_Tank_Street.jpg/960px-A_Old_House_at_Kapaleeshwarar_Temple_East_Tank_Street.jpg",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/CHK14-Kapaleeshwarar-temple-East-gopuram-view-from-Northwest-2.jpg/960px-CHK14-Kapaleeshwarar-temple-East-gopuram-view-from-Northwest-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": {
+    "by": "VasuVR",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:CHK14-Kapaleeshwarar-temple-East-gopuram-view-from-Northwest-2.jpg"
+   }
+  },
+  "Q3043083": {
+   "name": "Madras Crocodile Bank Trust",
+   "old": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Madras_crocologo.png",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Madras_Crocodile_Bank_Trust-WUS01689.jpg/960px-Madras_Crocodile_Bank_Trust-WUS01689.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": {
+    "by": "Rainer Halama",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Madras_Crocodile_Bank_Trust-WUS01689.jpg"
+   }
+  },
+  "Q5210095": {
+   "name": "DakshinaChitra",
+   "old": "/places/no-photo.svg",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/DakshinaChitra-Kerala_style_house-WUS-01628.jpg/960px-DakshinaChitra-Kerala_style_house-WUS-01628.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": {
+    "by": "Rainer Halama",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DakshinaChitra-Kerala_style_house-WUS-01628.jpg"
+   }
+  },
+  "Q648548": {
+   "name": "Guindy National Park",
+   "old": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Guindy_national_park.jpg/960px-Guindy_national_park.jpg",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Deer_at_Guindy_National_Park.jpg/960px-Deer_at_Guindy_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": {
+    "by": "Sudharsun Jayaraj",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Deer_at_Guindy_National_Park.jpg"
+   }
+  },
+  "Q7095463": {
+   "name": "Ooty Lake",
+   "old": "/places/no-photo.svg",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Boat_House%2C_Ooty_Lake.jpg/960px-Boat_House%2C_Ooty_Lake.jpg",
+   "credit": {
+    "by": "Rangan Datta Wiki",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boat_House,_Ooty_Lake.jpg"
+   }
+  }
+ },
+ "positions": {
+  "Q279106": {
+   "name": "Kotagiri",
+   "old": [
+    11.43,
+    76.88
+   ],
+   "at": [
+    11.42304,
+    76.86582
+   ],
+   "km": 1.7,
+   "source": "OpenStreetMap"
+  },
+  "Q1510885": {
+   "name": "Velankanni Town and Beach",
+   "old": [
+    10.6819,
+    79.8437
+   ],
+   "at": [
+    10.68409,
+    79.83923
+   ],
+   "km": 0.5,
+   "source": "OpenStreetMap"
+  },
+  "Q2548004": {
+   "name": "Suchindram Temple Town",
+   "old": [
+    8.1597,
+    77.4558
+   ],
+   "at": [
+    8.15613,
+    77.46599
+   ],
+   "km": 1.2,
+   "source": "OpenStreetMap"
+  },
+  "Q282137": {
+   "name": "Valparai",
+   "old": [
+    10.37,
+    76.97
+   ],
+   "at": [
+    10.32799,
+    76.95573
+   ],
+   "km": 4.9,
+   "source": "OpenStreetMap"
+  },
+  "Q2304639": {
+   "name": "Srirangam",
+   "old": [
+    10.87,
+    78.68
+   ],
+   "at": [
+    10.85733,
+    78.69308
+   ],
+   "km": 2.0,
+   "source": "OpenStreetMap"
+  },
+  "Q2443878": {
+   "name": "Kalugumalai",
+   "old": [
+    9.15,
+    77.72
+   ],
+   "at": [
+    9.14768,
+    77.70222
+   ],
+   "km": 2.0,
+   "source": "OpenStreetMap"
+  },
+  "Q9878": {
+   "name": "Yercaud",
+   "old": [
+    11.7794,
+    78.2034
+   ],
+   "at": [
+    11.78521,
+    78.20754
+   ],
+   "km": 0.8,
+   "source": "OpenStreetMap"
+  },
+  "Q7915405": {
+   "name": "Varaha Cave Temple",
+   "old": [
+    12.6167,
+    80.025
+   ],
+   "at": [
+    12.61809,
+    80.19222
+   ],
+   "km": 18.1,
+   "source": "OpenStreetMap"
+  },
+  "Q2824397": {
+   "name": "Adichanallur archaeological site",
+   "old": [
+    8.73,
+    77.7
+   ],
+   "at": [
+    8.62615,
+    77.86807
+   ],
+   "km": 21.8,
+   "source": "OpenStreetMap"
+  },
+  "Q38191": {
+   "name": "Suruli Falls",
+   "old": [
+    9.66444,
+    77.30333
+   ],
+   "at": [
+    9.65702,
+    77.30634
+   ],
+   "km": 0.9,
+   "source": "OpenStreetMap"
+  },
+  "Q5305938": {
+   "name": "Draupadi Ratha",
+   "old": [
+    12.61656,
+    80.19152
+   ],
+   "at": [
+    12.60899,
+    80.18976
+   ],
+   "km": 0.9,
+   "source": "Wikipedia"
+  },
+  "Q5526641": {
+   "name": "Gass Forest Museum",
+   "old": [
+    11.0136,
+    76.9458
+   ],
+   "at": [
+    11.01705,
+    76.94585
+   ],
+   "km": 0.4,
+   "source": "OpenStreetMap"
+  },
+  "Q1098939": {
+   "name": "Yelagiri",
+   "old": [
+    12.5781,
+    78.6407
+   ],
+   "at": [
+    12.58932,
+    78.63236
+   ],
+   "km": 1.5,
+   "source": "OpenStreetMap"
+  },
+  "Q17062524": {
+   "name": "Nakula Sahadeva Ratha",
+   "old": [
+    12.60895,
+    80.18951
+   ],
+   "at": [
+    12.6175,
+    80.19889
+   ],
+   "km": 1.4,
+   "source": "Wikipedia"
+  },
+  "Q7809341": {
+   "name": "Tirumalai (Tamil Nadu)",
+   "old": [
+    12.22,
+    79.07
+   ],
+   "at": [
+    12.55668,
+    79.20595
+   ],
+   "km": 40.2,
+   "source": "Wikipedia"
+  },
+  "Q12976736": {
+   "name": "Ulagalantha Perumal Temple, Kanchipuram",
+   "old": [
+    12.49,
+    79.43
+   ],
+   "at": [
+    12.8391,
+    79.70515
+   ],
+   "km": 49.0,
+   "source": "OpenStreetMap"
+  },
+  "Q12977517": {
+   "name": "Kodumudi Magudeswarar temple",
+   "old": [
+    11.0833,
+    77.8667
+   ],
+   "at": [
+    11.0762,
+    77.8889
+   ],
+   "km": 2.5,
+   "source": "Wikipedia"
+  },
+  "Q23405815": {
+   "name": "Triplicane Big Mosque",
+   "old": [
+    13.06,
+    80.27
+   ],
+   "at": [
+    13.0637,
+    80.27279
+   ],
+   "km": 0.5,
+   "source": "OpenStreetMap"
+  },
+  "Q7929272": {
+   "name": "Vijayalaya Cholesvaram",
+   "old": [
+    10.51306,
+    78.60111
+   ],
+   "at": [
+    10.50472,
+    78.75778
+   ],
+   "km": 17.2,
+   "source": "Wikipedia"
+  },
+  "Q10972778": {
+   "name": "Thiruvadigai Temple, Panruti",
+   "old": [
+    11.46,
+    79.33
+   ],
+   "at": [
+    11.76822,
+    79.57514
+   ],
+   "km": 43.4,
+   "source": "Wikipedia"
+  },
+  "Q25551381": {
+   "name": "Keeladi excavation site",
+   "old": [
+    9.86307,
+    78.18209
+   ],
+   "at": [
+    9.85519,
+    78.19468
+   ],
+   "km": 1.6,
+   "source": "OpenStreetMap"
+  },
+  "Q6359089": {
+   "name": "Kampaheswarar Temple, Thirubuvanam",
+   "old": [
+    10.99444,
+    79.45028
+   ],
+   "at": [
+    10.9902,
+    79.43383
+   ],
+   "km": 1.9,
+   "source": "OpenStreetMap"
+  },
+  "Q6430508": {
+   "name": "Koodal Azhagar Temple",
+   "old": [
+    9.93,
+    78.09972
+   ],
+   "at": [
+    9.9144,
+    78.11411
+   ],
+   "km": 2.3,
+   "source": "Wikipedia"
+  },
+  "Q6958787": {
+   "name": "Nageswaraswamy Temple, Kumbakonam",
+   "old": [
+    10.98333,
+    79.36667
+   ],
+   "at": [
+    10.95875,
+    79.37866
+   ],
+   "km": 3.0,
+   "source": "Wikipedia"
+  },
+  "Q7585814": {
+   "name": "Sri Devaadi Raja Perumal Temple",
+   "old": [
+    11.6,
+    79.33
+   ],
+   "at": [
+    11.04639,
+    79.57944
+   ],
+   "km": 67.3,
+   "source": "Wikipedia"
+  },
+  "Q7799552": {
+   "name": "Thyagaraja Temple, Tiruvarur",
+   "old": [
+    10.7667,
+    79.65
+   ],
+   "at": [
+    10.77615,
+    79.63318
+   ],
+   "km": 2.1,
+   "source": "OpenStreetMap"
+  },
+  "Q7799553": {
+   "name": "Thyagaraja Temple, Tiruvottiyur",
+   "old": [
+    13.15,
+    80.3
+   ],
+   "at": [
+    13.1609,
+    80.2992
+   ],
+   "km": 1.2,
+   "source": "Wikipedia"
+  },
+  "Q12976494": {
+   "name": "Pasupateeswarar Temple, Karur",
+   "old": [
+    10.95,
+    78.08333
+   ],
+   "at": [
+    10.96065,
+    78.07862
+   ],
+   "km": 1.3,
+   "source": "OpenStreetMap"
+  },
+  "Q15260872": {
+   "name": "Namakkal Fort",
+   "old": [
+    11.23333,
+    78.16667
+   ],
+   "at": [
+    11.22262,
+    78.1652
+   ],
+   "km": 1.2,
+   "source": "OpenStreetMap"
+  },
+  "Q4699396": {
+   "name": "Aiyarappar temple",
+   "old": [
+    10.88,
+    79.1
+   ],
+   "at": [
+    10.88094,
+    79.10541
+   ],
+   "km": 0.6,
+   "source": "OpenStreetMap"
+  },
+  "Q4738369": {
+   "name": "Adinatha Perumal Temple",
+   "old": [
+    8.58333,
+    77.95
+   ],
+   "at": [
+    8.60711,
+    77.93831
+   ],
+   "km": 2.9,
+   "source": "Wikipedia"
+  },
+  "Q4955574": {
+   "name": "Brahmapureeswarar Temple, Thirukkuvalai",
+   "old": [
+    10.61667,
+    79.71667
+   ],
+   "at": [
+    10.6314,
+    79.7203
+   ],
+   "km": 1.7,
+   "source": "Wikipedia"
+  },
+  "Q6374500": {
+   "name": "Kasi Viswanathar Temple, Kumbakonam",
+   "old": [
+    10.98333,
+    79.36667
+   ],
+   "at": [
+    10.95663,
+    79.3822
+   ],
+   "km": 3.4,
+   "source": "Wikipedia"
+  },
+  "Q6381064": {
+   "name": "Kazheesirama Vinnagaram",
+   "old": [
+    11.11,
+    79.43
+   ],
+   "at": [
+    11.24056,
+    79.73139
+   ],
+   "km": 35.9,
+   "source": "Wikipedia"
+  },
+  "Q6437518": {
+   "name": "Krishnagiri Dam",
+   "old": [
+    12.47556,
+    78.18528
+   ],
+   "at": [
+    12.49373,
+    78.1782
+   ],
+   "km": 2.2,
+   "source": "Wikipedia"
+  },
+  "Q6444266": {
+   "name": "Kundala Karaneswarar Temple",
+   "old": [
+    10.95,
+    79.31667
+   ],
+   "at": [
+    11.21667,
+    79.65
+   ],
+   "km": 46.9,
+   "source": "Wikipedia"
+  },
+  "Q6733002": {
+   "name": "Mahamaham tank, Kumbakonam",
+   "old": [
+    10.96,
+    79.38
+   ],
+   "at": [
+    10.95579,
+    79.38198
+   ],
+   "km": 0.5,
+   "source": "OpenStreetMap"
+  },
+  "Q6957996": {
+   "name": "Nadutariappar Temple",
+   "old": [
+    10.70472,
+    79.69667
+   ],
+   "at": [
+    10.6792,
+    79.6898
+   ],
+   "km": 2.9,
+   "source": "Wikipedia"
+  },
+  "Q7560005": {
+   "name": "Someswarar Temple",
+   "old": [
+    10.98333,
+    79.36667
+   ],
+   "at": [
+    10.9591,
+    79.3751
+   ],
+   "km": 2.8,
+   "source": "Wikipedia"
+  },
+  "Q7586310": {
+   "name": "Sundararaja Perumal temple",
+   "old": [
+    10.86,
+    78.88
+   ],
+   "at": [
+    10.8678,
+    78.8822
+   ],
+   "km": 0.9,
+   "source": "Wikipedia"
+  },
+  "Q7785277": {
+   "name": "Sthalasayana Perumal Temple",
+   "old": [
+    12.6167,
+    80.1986
+   ],
+   "at": [
+    12.61743,
+    80.19298
+   ],
+   "km": 0.6,
+   "source": "OpenStreetMap"
+  },
+  "Q12980473": {
+   "name": "Ardhanareeswarar Temple",
+   "old": [
+    11.25,
+    77.93333
+   ],
+   "at": [
+    11.37262,
+    77.89808
+   ],
+   "km": 14.2,
+   "source": "OpenStreetMap"
+  },
+  "Q16056567": {
+   "name": "Thanjai Mamani Koil",
+   "old": [
+    10.8,
+    79.15
+   ],
+   "at": [
+    10.8157,
+    79.1386
+   ],
+   "km": 2.1,
+   "source": "Wikipedia"
+  },
+  "Q17052879": {
+   "name": "Thiruparankundram Dargah",
+   "old": [
+    9.89,
+    78.056
+   ],
+   "at": [
+    9.8764,
+    78.0693
+   ],
+   "km": 2.1,
+   "source": "Wikipedia"
+  },
+  "Q24936668": {
+   "name": "Krishnapuram Venkatachalapathy temple",
+   "old": [
+    8.61194,
+    77.97194
+   ],
+   "at": [
+    8.689,
+    77.804
+   ],
+   "km": 20.4,
+   "source": "Wikipedia"
+  },
+  "Q24943180": {
+   "name": "Sivasailam Temple",
+   "old": [
+    8.78111,
+    77.34278
+   ],
+   "at": [
+    8.78794,
+    77.3467
+   ],
+   "km": 0.9,
+   "source": "OpenStreetMap"
+  },
+  "Q24945887": {
+   "name": "Dalavanur",
+   "old": [
+    12.151,
+    79.47847
+   ],
+   "at": [
+    12.16657,
+    79.46874
+   ],
+   "km": 2.0,
+   "source": "Wikipedia"
+  },
+  "Q471838": {
+   "name": "Sankagiri Fort",
+   "old": [
+    11.77,
+    78.203
+   ],
+   "at": [
+    11.47923,
+    77.86394
+   ],
+   "km": 49.1,
+   "source": "OpenStreetMap"
+  },
+  "Q5228461": {
+   "name": "Tirucherai Saranathan Temple",
+   "old": [
+    10.9322,
+    79.5328
+   ],
+   "at": [
+    10.87861,
+    79.45417
+   ],
+   "km": 10.5,
+   "source": "Wikipedia"
+  },
+  "Q6124504": {
+   "name": "Jakath Rakshaka Perumal Temple, Thirukkoodaloor.",
+   "old": [
+    10.99056,
+    79.66944
+   ],
+   "at": [
+    10.92528,
+    79.20333
+   ],
+   "km": 51.4,
+   "source": "Wikipedia"
+  },
+  "Q6364015": {
+   "name": "Kannayariamudayar Temple, Thirukkarayil",
+   "old": [
+    10.61667,
+    79.71667
+   ],
+   "at": [
+    10.6687,
+    79.6525
+   ],
+   "km": 9.1,
+   "source": "Wikipedia"
+  },
+  "Q7285614": {
+   "name": "Rajagiri Fort",
+   "old": [
+    12.24,
+    79.395
+   ],
+   "at": [
+    12.25015,
+    79.39483
+   ],
+   "km": 1.1,
+   "source": "OpenStreetMap"
+  },
+  "Q7564828": {
+   "name": "Soundararajaperumal Temple, Nagapattinam",
+   "old": [
+    10.77028,
+    79.84056
+   ],
+   "at": [
+    10.76056,
+    79.84
+   ],
+   "km": 1.1,
+   "source": "Wikipedia"
+  },
+  "Q7655926": {
+   "name": "Swetha Vinayagar Temple",
+   "old": [
+    10.95,
+    79.3167
+   ],
+   "at": [
+    10.94498,
+    79.32716
+   ],
+   "km": 1.3,
+   "source": "OpenStreetMap"
+  },
+  "Q7902694": {
+   "name": "Uthamar Kovil",
+   "old": [
+    10.49,
+    78.41
+   ],
+   "at": [
+    10.87716,
+    78.70314
+   ],
+   "km": 53.7,
+   "source": "Wikipedia"
+  },
+  "Q15240792": {
+   "name": "Kundrathur Murugan Temple",
+   "old": [
+    12.9974,
+    80.0966
+   ],
+   "at": [
+    12.98501,
+    80.09292
+   ],
+   "km": 1.4,
+   "source": "OpenStreetMap"
+  },
+  "Q16056580": {
+   "name": "Vaishnava Nambi and Thirukurungudivalli Nachiar Temple",
+   "old": [
+    8.61667,
+    77.9333
+   ],
+   "at": [
+    8.43604,
+    77.5653
+   ],
+   "km": 45.2,
+   "source": "OpenStreetMap"
+  },
+  "Q16896333": {
+   "name": "Pachaimalai Subramanya Swamy Temple",
+   "old": [
+    11.7333,
+    77.7333
+   ],
+   "at": [
+    11.44894,
+    77.4455
+   ],
+   "km": 44.5,
+   "source": "OpenStreetMap"
+  },
+  "Q5116974": {
+   "name": "Church of Our Lady of Light, Chennai",
+   "old": [
+    13.03333,
+    80.25
+   ],
+   "at": [
+    13.03819,
+    80.26238
+   ],
+   "km": 1.4,
+   "source": "OpenStreetMap"
+  },
+  "Q5614637": {
+   "name": "Gudiyam Caves",
+   "old": [
+    13.288,
+    79.80867
+   ],
+   "at": [
+    13.18576,
+    79.85767
+   ],
+   "km": 12.5,
+   "source": "Wikipedia"
+  },
+  "Q7785431": {
+   "name": "Thiruppudaimarudur",
+   "old": [
+    8.69667,
+    77.51861
+   ],
+   "at": [
+    8.72734,
+    77.4994
+   ],
+   "km": 4.0,
+   "source": "OpenStreetMap"
+  },
+  "Q40193468": {
+   "name": "Kosavalasu Bhagavan Temple",
+   "old": [
+    10.715,
+    77.6425
+   ],
+   "at": [
+    10.71664,
+    77.6492
+   ],
+   "km": 0.8,
+   "source": "OpenStreetMap"
+  },
+  "Q5308351": {
+   "name": "Droog Fort",
+   "old": [
+    11.35,
+    76.82
+   ],
+   "at": [
+    11.31673,
+    76.83616
+   ],
+   "km": 4.1,
+   "source": "OpenStreetMap"
+  },
+  "Q131394980": {
+   "name": "Gandhi Mandapam, Kanyakumari",
+   "old": [
+    8.078,
+    77.541
+   ],
+   "at": [
+    8.07881,
+    77.54996
+   ],
+   "km": 1.0,
+   "source": "OpenStreetMap"
+  },
+  "Q97144550": {
+   "name": "Vandavasi Fort",
+   "old": [
+    12.93491,
+    79.13404
+   ],
+   "at": [
+    12.50953,
+    79.60374
+   ],
+   "km": 69.5,
+   "source": "OpenStreetMap"
+  }
+ },
+ "districts": {
+  "Q7915405": {
+   "name": "Varaha Cave Temple",
+   "old": "Kancheepuram",
+   "district": "Chengalpattu"
+  },
+  "Q15265273": {
+   "name": "Panchapandava Cave Temple",
+   "old": "Kancheepuram",
+   "district": "Chengalpattu"
+  },
+  "Q4701826": {
+   "name": "Atcheeswarar Temple",
+   "old": "Kancheepuram",
+   "district": "Chengalpattu"
+  },
+  "Q15265274": {
+   "name": "Panchavarnaswamy Temple",
+   "old": "Tiruchirappalli",
+   "district": "Pudukkottai"
+  },
+  "Q48727444": {
+   "name": "Jalantheeswarar Temple",
+   "old": "Vellore",
+   "district": "Ranipet"
+  },
+  "Q7585814": {
+   "name": "Sri Devaadi Raja Perumal Temple",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q12984240": {
+   "name": "Thirumuruganatheeswar Temple",
+   "old": "Coimbatore",
+   "district": "Tiruppur"
+  },
+  "Q15040922": {
+   "name": "Cave Temples of Mahabalipuram",
+   "old": "Kancheepuram",
+   "district": "Chengalpattu"
+  },
+  "Q16312907": {
+   "name": "Kachabeswarar temple, Thirukachur",
+   "old": "Kancheepuram",
+   "district": "Chengalpattu"
+  },
+  "Q16313523": {
+   "name": "Veerateeswarar Temple, Thirukovilur",
+   "old": "Viluppuram",
+   "district": "Kallakurichi"
+  },
+  "Q16313601": {
+   "name": "Bhaktajaneswarar temple",
+   "old": "Viluppuram",
+   "district": "Kallakurichi"
+  },
+  "Q19895324": {
+   "name": "Ponsei Natrunaiyappar Temple",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q24937793": {
+   "name": "Vedarajan temple, Thirunagari",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q24937916": {
+   "name": "Azhagiyasingar Temple, Thiruvali",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q6354937": {
+   "name": "Kalyanasundaresar Temple, Nallur",
+   "old": "Thanjavur",
+   "district": "Thiruvarur"
+  },
+  "Q6381064": {
+   "name": "Kazheesirama Vinnagaram",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q6444266": {
+   "name": "Kundala Karaneswarar Temple",
+   "old": "Thanjavur",
+   "district": "Mayiladuthurai"
+  },
+  "Q6957996": {
+   "name": "Nadutariappar Temple",
+   "old": "Thiruvarur",
+   "district": "Nagapattinam"
+  },
+  "Q7785277": {
+   "name": "Sthalasayana Perumal Temple",
+   "old": "Kancheepuram",
+   "district": "Chengalpattu"
+  },
+  "Q7785305": {
+   "name": "Thirukutralam",
+   "old": "Tirunelveli",
+   "district": "Tenkasi"
+  },
+  "Q4748687": {
+   "name": "Amritaghateswarar-Abirami Temple,Thirukkadaiyur",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q5228461": {
+   "name": "Tirucherai Saranathan Temple",
+   "old": "Thiruvarur",
+   "district": "Thanjavur"
+  },
+  "Q6364015": {
+   "name": "Kannayariamudayar Temple, Thirukkarayil",
+   "old": "Nagapattinam",
+   "district": "Thiruvarur"
+  },
+  "Q7616076": {
+   "name": "Sthalasayana Perumal Temple, Tirusirupuliyur",
+   "old": "Nagapattinam",
+   "district": "Thiruvarur"
+  },
+  "Q7655931": {
+   "name": "Swetharanyeswarar Temple",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q7908790": {
+   "name": "Vaimoornathar Temple, Tiruvaimur",
+   "old": "Thiruvarur",
+   "district": "Nagapattinam"
+  },
+  "Q5379239": {
+   "name": "Ennore creek",
+   "old": "Chennai",
+   "district": "Tiruvallur"
+  },
+  "Q7426133": {
+   "name": "Sathanur fossilized tree trunks",
+   "old": "Ariyalur",
+   "district": "Perambalur"
+  },
+  "Q16309280": {
+   "name": "Therazhundur Vedapureeswarar Temple",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q19805950": {
+   "name": "Korayanadu Punukeeswarar Temple",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q24949173": {
+   "name": "Marundeeswarar Temple, Thirukachur",
+   "old": "Kancheepuram",
+   "district": "Chengalpattu"
+  },
+  "Q31357697": {
+   "name": "Komal Krupakupareshwarar Temple",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q40194855": {
+   "name": "Kumarakattalai Subramaniya Swamy Temple",
+   "old": "Nagapattinam",
+   "district": "Mayiladuthurai"
+  },
+  "Q61065019": {
+   "name": "Vanmeekanathar Temple, Tiruvetriyur",
+   "old": "Sivaganga",
+   "district": "Ramanathapuram"
+  },
+  "Q137381661": {
+   "name": "Rajendra Chola's Palace Archaeological Site Museum",
+   "old": "Cuddalore",
+   "district": "Ariyalur"
+  },
+  "Q16309348": {
+   "name": "Sivanmalai Subramanian Temple",
+   "old": "Erode",
+   "district": "Tiruppur"
+  },
+  "Q16309856": {
+   "name": "Selaiyur Amirdhagadeswarar Temple",
+   "old": "Chennai",
+   "district": "Chengalpattu"
+  },
+  "Q25247497": {
+   "name": "Somanatha Pashana Lingeswarar Temple, Timiri",
+   "old": "Vellore",
+   "district": "Ranipet"
+  },
+  "Q97481271": {
+   "name": "Konar Temple",
+   "old": "Ranipet",
+   "district": "Kancheepuram"
+  }
+ }
+}

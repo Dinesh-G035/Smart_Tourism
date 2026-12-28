@@ -1,0 +1,416 @@
+[
+  {
+    "name": "Meenakshi Amman Temple",
+    "description": "A historic Hindu temple located on the southern bank of the Vaigai River in the temple city of Madurai, Tamil Nadu. Dedicated to Thirukamikam Meenakshi (a form of Parvati) and Sundareswarar (a form of Shiva), the temple is famed for its monumental gopurams decorated with thousands of colorful mythological figures.",
+    "category": "Temples",
+    "district": "Madurai",
+    "address": "Madurai Main, Madurai, Tamil Nadu 625001",
+    "latitude": 9.9195,
+    "longitude": 78.1193,
+    "image": "/places/meenakshi.jpg",
+    "images": [
+      "/places/meenakshi.jpg"
+    ],
+    "facilities": [
+      "Shoe Counter",
+      "Drinking Water",
+      "Cloak Room",
+      "Guided Tours",
+      "Wheelchair Access"
+    ],
+    "openingInfo": "5:00 AM - 12:30 PM & 4:00 PM - 9:30 PM",
+    "bestTimeToVisit": "October to March",
+    "entryFee": "Free Entry / Special Darshan: ₹100",
+    "featured": true,
+    "imageCredit": {
+      "by": "எஸ்ஸார்",
+      "license": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg"
+    },
+    "hours": "05:00-12:30,16:00-21:30"
+  },
+  {
+    "name": "Brihadisvara Temple (Big Temple)",
+    "description": "A monumental UNESCO World Heritage Site built by Emperor Raja Raja Chola I between 1003 and 1010 AD. Known as the Peruvudaiyar Kovil, it is one of the largest Hindu temples and exemplary of fully realized Dravidian architecture featuring an 80-tonne granite capstone atop its vimana tower.",
+    "category": "Historical Places",
+    "district": "Thanjavur",
+    "address": "Membalam Rd, Balaganapathy Nagar, Thanjavur, Tamil Nadu 613007",
+    "latitude": 10.7828,
+    "longitude": 79.1318,
+    "image": "/places/brihadisvara.jpg",
+    "images": [
+      "/places/brihadisvara.jpg"
+    ],
+    "facilities": [
+      "ASI Audio Guide",
+      "Parking",
+      "Information Desk",
+      "Restrooms",
+      "Garden Walkways"
+    ],
+    "openingInfo": "6:00 AM - 12:30 PM & 4:00 PM - 8:30 PM",
+    "bestTimeToVisit": "November to February",
+    "entryFee": "Free Entry",
+    "featured": true,
+    "imageCredit": {
+      "by": "Rainer Halama, UnpetitproleX",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_(edit).jpg"
+    },
+    "hours": "06:00-12:30,16:00-20:30"
+  },
+  {
+    "name": "Group of Monuments at Mahabalipuram",
+    "description": "A UNESCO World Heritage sanctuary comprising 7th and 8th-century Pallava dynasty rock sanctuaries including the famous Shore Temple facing the Bay of Bengal, Pancha Rathas monolithic rock chariots, and the monumental relief carving \"Descent of the Ganges\".",
+    "category": "Historical Places",
+    "district": "Chengalpattu",
+    "address": "Shore Temple Rd, Mahabalipuram, Tamil Nadu 603104",
+    "latitude": 12.6169,
+    "longitude": 80.1928,
+    "image": "/places/mahabalipuram.jpg",
+    "images": [
+      "/places/mahabalipuram.jpg"
+    ],
+    "facilities": [
+      "Parking",
+      "Souvenir Stalls",
+      "Tourist Guides",
+      "Cafeteria",
+      "Restrooms"
+    ],
+    "openingInfo": "6:00 AM - 6:00 PM",
+    "bestTimeToVisit": "October to March",
+    "entryFee": "₹40 for Indians / ₹600 for Foreign Tourists",
+    "featured": true,
+    "imageCredit": {
+      "by": "Swarna1311",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg"
+    },
+    "hours": "06:00-18:00"
+  },
+  {
+    "name": "Nilgiri Mountain Railway & Ooty",
+    "description": "Built by the British in 1908 and designated a UNESCO World Heritage Site, this historic steam rack-railway ascends through dense Nilgiri mountain forests, lush tea estates, and 16 tunnels, connecting Mettupalayam to the queen of hill stations, Ooty.",
+    "category": "Hill Stations",
+    "district": "Nilgiris",
+    "address": "Ooty Railway Station, Udhagamandalam, Tamil Nadu 643001",
+    "latitude": 11.4102,
+    "longitude": 76.695,
+    "image": "/places/nilgiri-railway.jpg",
+    "images": [
+      "/places/nilgiri-railway.jpg"
+    ],
+    "facilities": [
+      "Heritage Station Waiting Room",
+      "Tea Stalls",
+      "Parking",
+      "Luggage Cloakroom"
+    ],
+    "openingInfo": "7:00 AM - 6:30 PM (Train schedules vary)",
+    "bestTimeToVisit": "March to June & September to November",
+    "entryFee": "Train Fare: ₹30 to ₹205",
+    "featured": true,
+    "imageCredit": {
+      "by": "A.M. Hurrell",
+      "license": "CC BY 2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:NMR_train_at_Ketti_05-02-26_75.jpeg"
+    },
+    "hours": "07:00-18:30"
+  },
+  {
+    "name": "Kodaikanal Star Lake & Coakers Walk",
+    "description": "A serene man-made star-shaped lake situated at an elevation of 2,285 meters amidst scenic palani hills. Boating, horse riding along the perimeter, cycling, and taking panoramic walking trails along Coaker's Walk offer pristine misty valley views.",
+    "category": "Hill Stations",
+    "district": "Dindigul",
+    "address": "Kodaikanal Lake, Kodaikanal, Tamil Nadu 624101",
+    "latitude": 10.2381,
+    "longitude": 77.4892,
+    "image": "/places/kodaikanal.jpg",
+    "images": [
+      "/places/kodaikanal.jpg"
+    ],
+    "facilities": [
+      "Boating Club",
+      "Bicycle Rental",
+      "Horse Riding",
+      "Eateries",
+      "Parking"
+    ],
+    "openingInfo": "6:00 AM - 7:00 PM (Boating till 5:30 PM)",
+    "bestTimeToVisit": "September to May",
+    "entryFee": "Free Lake Entry / Boating ₹150 - ₹350",
+    "featured": true,
+    "imageCredit": {
+      "by": "Matthew Mayer",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kodaikanal_lake.jpg"
+    },
+    "hours": "06:00-19:00"
+  },
+  {
+    "name": "Dhanushkodi Ghost Town & Beach",
+    "description": "An abandoned historic coastal town on Pamban Island at the south-eastern tip of India, surrounded by the Gulf of Mannar and Palk Strait. Destroyed during the 1964 cyclone, the windswept ruins, Arichal Munai viewpoint, and convergence of oceans make it an extraordinary site.",
+    "category": "Beaches",
+    "district": "Ramanathapuram",
+    "address": "Dhanushkodi Point, Rameswaram, Tamil Nadu 623526",
+    "latitude": 9.1764,
+    "longitude": 79.4187,
+    "image": "/places/dhanushkodi.jpg",
+    "images": [
+      "/places/dhanushkodi.jpg"
+    ],
+    "facilities": [
+      "4x4 Safari Jeeps",
+      "Scenic Highway Drive",
+      "Seafood Shacks",
+      "Rest Areas"
+    ],
+    "openingInfo": "6:00 AM - 5:00 PM (Restricted after sunset for safety)",
+    "bestTimeToVisit": "October to April",
+    "entryFee": "Free Entry",
+    "featured": true,
+    "imageCredit": {
+      "by": "Government of Tamil Nadu",
+      "license": "Used with credit",
+      "page": "https://commons.wikimedia.org/wiki/File:Final_Dhanush_002.jpg"
+    },
+    "hours": "06:00-17:00"
+  },
+  {
+    "name": "Mudumalai Tiger Reserve & Wildlife Sanctuary",
+    "description": "Located in the northwestern Nilgiri hills sharing borders with Kerala and Karnataka. Home to Bengal tigers, Indian elephants, leopards, gaur, and over 200 bird species. Features guided jungle safaris and the Asian Elephant Care Center at Theppakadu.",
+    "category": "Wildlife",
+    "district": "Nilgiris",
+    "address": "Theppakadu, Mudumalai, Gudalur, Tamil Nadu 643211",
+    "latitude": 11.5833,
+    "longitude": 76.5333,
+    "image": "/places/mudumalai.jpg",
+    "images": [
+      "/places/mudumalai.jpg"
+    ],
+    "facilities": [
+      "Forest Safari Vans",
+      "Elephant Camp",
+      "Nature Interpretation Center",
+      "Restrooms",
+      "Parking"
+    ],
+    "openingInfo": "Safari Timings: 6:00 AM - 10:00 AM & 2:00 PM - 6:00 PM",
+    "bestTimeToVisit": "October to May",
+    "entryFee": "Sanctuary Entry: ₹30 / Bus Safari: ₹350",
+    "featured": false,
+    "imageCredit": {
+      "by": "Timothy A. Gonsalves",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tiger_Drinking_Pond_Mudumalai_Mar21_DSC01310.jpg"
+    },
+    "hours": "06:00-10:00,14:00-18:00"
+  },
+  {
+    "name": "Marina Beach & Promenade",
+    "description": "One of the world's longest natural urban beaches spanning 13 km along the Bay of Bengal in Chennai. Known for its lively evening breeze, historical statues commemorating Tamil literary icons, ice cream stalls, lighthouse with panoramic sea elevator, and local street snacks.",
+    "category": "Beaches",
+    "district": "Chennai",
+    "address": "Kamarajar Salai, Triplicane, Chennai, Tamil Nadu 600005",
+    "latitude": 13.05,
+    "longitude": 80.2824,
+    "image": "/places/marina.jpg",
+    "images": [
+      "/places/marina.jpg"
+    ],
+    "facilities": [
+      "Lighthouse Observation Deck",
+      "Promenade Walking Track",
+      "Police Patrol Booths",
+      "Street Food"
+    ],
+    "openingInfo": "Open 24 Hours (Lighthouse: 10:00 AM - 1:00 PM & 3:00 PM - 5:00 PM, closed Mon)",
+    "bestTimeToVisit": "November to February",
+    "entryFee": "Free Beach Access / Lighthouse: ₹20",
+    "featured": false,
+    "imageCredit": {
+      "by": "SlowPhoton",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Chennai_-_bird%27s-eye_view.jpg"
+    },
+    "hours": "00:00-23:59"
+  },
+  {
+    "name": "Hogenakkal Waterfalls",
+    "description": "Often referred to as the \"Niagara Falls of India\", where the Kaveri river forks into multiple streams tumbling through carbonatite rocks. Famous for traditional circular basket-boat (coracle) rides, fresh river-fish delicacies, and medicinal herb-oil massages.",
+    "category": "Nature",
+    "district": "Dharmapuri",
+    "address": "Hogenakkal, Pennagaram Taluk, Dharmapuri, Tamil Nadu 636810",
+    "latitude": 12.1182,
+    "longitude": 77.778,
+    "image": "/places/hogenakkal.jpg",
+    "images": [
+      "/places/hogenakkal.jpg"
+    ],
+    "facilities": [
+      "Coracle Boating",
+      "Dressing Rooms",
+      "Watch Tower",
+      "Life Jackets",
+      "Fish Food Court"
+    ],
+    "openingInfo": "8:00 AM - 5:30 PM",
+    "bestTimeToVisit": "July to October (Post-Monsoon)",
+    "entryFee": "Free Entry / Coracle Ride: ₹750 per boat",
+    "featured": false,
+    "imageCredit": {
+      "by": "Mithun Kundu",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hogenakkal_Falls_Close.jpg"
+    },
+    "hours": "08:00-17:30"
+  },
+  {
+    "name": "Kanyakumari Sunrise Point & Vivekananda Rock",
+    "description": "The southernmost tip of mainland India, where the Indian Ocean, Arabian Sea, and Bay of Bengal converge (Triveni Sangam). Features the majestic Vivekananda Rock Memorial built on an offshore island and the towering 133-foot stone statue of philosopher-poet Thiruvalluvar.",
+    "category": "Cultural Places",
+    "district": "Kanyakumari",
+    "address": "Kanyakumari Beach Rd, Kanyakumari, Tamil Nadu 629702",
+    "latitude": 8.078,
+    "longitude": 77.555,
+    "image": "/places/kanyakumari.jpg",
+    "images": [
+      "/places/kanyakumari.jpg"
+    ],
+    "facilities": [
+      "Ferry Service",
+      "Sunset/Sunrise Viewing Deck",
+      "Cloakroom",
+      "Auditorium",
+      "Souvenir Shops"
+    ],
+    "openingInfo": "Memorial Ferry: 8:00 AM - 4:00 PM / Sunrise Point: 5:00 AM - 7:00 PM",
+    "bestTimeToVisit": "October to March",
+    "entryFee": "Ferry Ticket: ₹50 / Memorial Entry: ₹20",
+    "featured": true,
+    "imageCredit": {
+      "by": "Gan13166",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:RockMemorial.jpg"
+    },
+    "hours": "08:00-16:00"
+  },
+  {
+    "name": "Chettinad Heritage Mansions & Culture",
+    "description": "A cultural region celebrated for its palatial 19th-century Chettiar merchant mansions built with Burmese teak, Italian marble, and Belgian glass, along with world-renowned spicy Chettinad culinary traditions and handmade Athangudi patterned floor tiles.",
+    "category": "Cultural Places",
+    "district": "Sivaganga",
+    "address": "Kanadukathan, Karaikudi, Sivaganga, Tamil Nadu 630103",
+    "latitude": 10.1747,
+    "longitude": 78.7844,
+    "image": "/places/chettinad.jpg",
+    "images": [
+      "/places/chettinad.jpg"
+    ],
+    "facilities": [
+      "Heritage Home Stays",
+      "Traditional Dining Halls",
+      "Guided Mansion Walk",
+      "Tile Factory Demo"
+    ],
+    "openingInfo": "9:00 AM - 6:00 PM",
+    "bestTimeToVisit": "October to March",
+    "entryFee": "Mansion Tour: ₹50 - ₹100",
+    "featured": false,
+    "imageCredit": {
+      "by": "Karthick jack",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Chettinad_palace_karaikudi_2013-09-07_00-11.jpg"
+    },
+    "hours": "09:00-18:00"
+  },
+  {
+    "name": "Courtallam Main Waterfalls (Spa of South India)",
+    "description": "Famous perennial waterfalls cascading over the Western Ghats mountain range in Tenkasi district. The waters pass through rich ayurvedic herb forests, earning it the moniker \"Natural Spa of South India\", attracting wellness tourists seeking natural medicinal bath experiences.",
+    "category": "Nature",
+    "district": "Tenkasi",
+    "address": "Courtallam, Tenkasi, Tamil Nadu 627802",
+    "latitude": 8.9304,
+    "longitude": 77.269,
+    "image": "/places/courtallam.jpg",
+    "images": [
+      "/places/courtallam.jpg"
+    ],
+    "facilities": [
+      "Bathing Enclosures",
+      "Police Safety Guards",
+      "Changing Rooms",
+      "Ayurvedic Clinics",
+      "Parking"
+    ],
+    "openingInfo": "6:00 AM - 7:00 PM (Subject to water flow safety levels)",
+    "bestTimeToVisit": "June to September (Southwest Monsoon season)",
+    "entryFee": "Free Entry",
+    "featured": false,
+    "imageCredit": {
+      "by": "Mdsuhail",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Courtallam.jpg"
+    },
+    "hours": "06:00-19:00"
+  },
+  {
+    "name": "Madurai Chithirai Festival Ground",
+    "description": "The world-famous annual Chithirai Thiruvizha festival celebrating the celestial wedding of Goddess Meenakshi and Lord Sundareswarar, followed by Lord Alagar's iconic golden horse journey into the Vaigai River, drawing over one million cultural and festive visitors.",
+    "category": "Festivals/Events",
+    "district": "Madurai",
+    "address": "Vaigai River Bed & Goripalayam, Madurai, Tamil Nadu 625002",
+    "latitude": 9.9325,
+    "longitude": 78.1287,
+    "image": "/places/chithirai.jpg",
+    "images": [
+      "/places/chithirai.jpg"
+    ],
+    "facilities": [
+      "Crowd Management Corridors",
+      "First Aid Booths",
+      "Information Centers",
+      "Water Distribution"
+    ],
+    "openingInfo": "Annual Event: Mid-April to Early May (Chithirai Tamil Month)",
+    "bestTimeToVisit": "April - May during Chithirai Festival",
+    "entryFee": "Free Public Event",
+    "featured": false,
+    "imageCredit": {
+      "by": "Richard Mortel",
+      "license": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mariage_of_Shiva_and_Parvati_(Meenakshi)_witnessed_by_Vishnu,_Meenakshi_Temple,_Madurai_(2)_(36857653813).jpg"
+    },
+    "hours": ""
+  },
+  {
+    "name": "Anamalai Tiger Reserve & Topslip",
+    "description": "A pristine tropical rainforest wilderness in the Anamalai Hills of Coimbatore district. Known for teak forests, diverse flora, lion-tailed macaques, Nilgiri tahr, and controlled ecotourism vehicle safaris through Elephant Camp Topslip.",
+    "category": "Wildlife",
+    "district": "Coimbatore",
+    "address": "Pollachi Taluk, Anamalai Hills, Coimbatore, Tamil Nadu 642140",
+    "latitude": 10.4682,
+    "longitude": 76.8375,
+    "image": "/places/anamalai.jpg",
+    "images": [
+      "/places/anamalai.jpg"
+    ],
+    "facilities": [
+      "Forest Department Cottages",
+      "Eco Safari Vans",
+      "Elephant Care Camp",
+      "Trek Guides"
+    ],
+    "openingInfo": "Entry Permit: 7:00 AM - 4:00 PM (Safaris: 7:00 AM - 10:00 AM & 3:00 PM - 5:00 PM)",
+    "bestTimeToVisit": "October to March",
+    "entryFee": "Permit: ₹50 / Vehicle: ₹100",
+    "featured": false,
+    "imageCredit": {
+      "by": "UdayKiran28",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Uday_Kiran_Elephants_quarrel.jpg"
+    },
+    "hours": "07:00-16:00"
+  }
+]

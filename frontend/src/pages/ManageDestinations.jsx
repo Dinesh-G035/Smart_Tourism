@@ -1,17 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Plus, 
-  Edit2, 
-  Trash2, 
-  Search, 
-  MapPin, 
-  ExternalLink, 
-  AlertCircle, 
-  CheckCircle2,
-  SlidersHorizontal,
-  X,
-  Sparkles
-} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { AlertCircle, Edit2, ExternalLink, Plus, QrCode, Search, Star, Trash2 } from 'lucide-react';
+import More from '../components/More';
+import Photo from '../components/Photo';
+import TypeRail from '../components/TypeRail';
+import { Loading, Note } from '../components/ui';
+import { num } from '../lib/crowd';
 import api from '../services/api';
 import Modal from '../components/Modal';
 
@@ -41,13 +35,21 @@ const initialFormState = {
   bestTimeToVisit: 'October to March',
   entryFee: 'Free Entry',
   featured: false,
+  capacity: '',
+  thetaLow: 0.5,
+  thetaHigh: 0.8,
+  entryCost: 0,
+  closedDays: '',
+  hours: '',
+  capacitySource: '',
 };
 
 const ManageDestinations = () => {
+  const navigate = useNavigate();
   const [destinations, setDestinations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [categoryFilter, setCategoryFilter] = useState('');
 
   // Modal states
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
@@ -102,6 +104,13 @@ const ManageDestinations = () => {
       bestTimeToVisit: destination.bestTimeToVisit || '',
       entryFee: destination.entryFee || '',
       featured: !!destination.featured,
+      capacity: destination.capacity ?? '',
+      thetaLow: destination.thetaLow,
+      thetaHigh: destination.thetaHigh,
+      entryCost: destination.entryCost ?? 0,
+      closedDays: destination.closedDays || '',
+      hours: destination.hours || '',
+      capacitySource: destination.capacitySource || '',
     });
     setFormError('');
     setIsFormModalOpen(true);
@@ -126,12 +135,12 @@ const ManageDestinations = () => {
     setFormError('');
 
     if (!formData.name || !formData.description || !formData.district || !formData.address || !formData.image) {
-      setFormError('Please fill in all mandatory fields.');
+      setFormError('Fill in the name, type, district, address, about and photo');
       return;
     }
 
     if (formData.latitude === '' || formData.longitude === '') {
-      setFormError('Please provide valid latitude and longitude numbers.');
+      setFormError('Add the latitude and longitude');
       return;
     }
 
@@ -149,20 +158,20 @@ const ManageDestinations = () => {
           setDestinations((prev) =>
             prev.map((d) => (d._id === editingDestination._id ? res.data.destination : d))
           );
-          setBannerMsg({ type: 'success', text: `"${formData.name}" updated successfully!` });
+          setBannerMsg({ type: 'success', text: `"${formData.name}" saved` });
           setIsFormModalOpen(false);
         }
       } else {
         const res = await api.post('/destinations', payload);
         if (res.data.success) {
           setDestinations((prev) => [res.data.destination, ...prev]);
-          setBannerMsg({ type: 'success', text: `"${formData.name}" added successfully!` });
+          setBannerMsg({ type: 'success', text: `"${formData.name}" added` });
           setIsFormModalOpen(false);
         }
       }
     } catch (err) {
       console.error('Destination save error:', err);
-      setFormError(err.response?.data?.message || 'Error saving destination');
+      setFormError(err.response?.data?.message || 'Could not save the place');
     } finally {
       setFormSubmitting(false);
     }
@@ -175,212 +184,51 @@ const ManageDestinations = () => {
       const res = await api.delete(`/destinations/${deletingDestination._id}`);
       if (res.data.success) {
         setDestinations((prev) => prev.filter((d) => d._id !== deletingDestination._id));
-        setBannerMsg({ type: 'success', text: `Destination removed successfully.` });
+        setBannerMsg({ type: 'success', text: `Place deleted` });
       }
     } catch (err) {
       console.error('Destination delete error:', err);
-      setBannerMsg({ type: 'error', text: err.response?.data?.message || 'Error deleting destination' });
+      setBannerMsg({ type: 'error', text: err.response?.data?.message || 'Could not delete the place' });
     } finally {
       setIsDeleteModalOpen(false);
       setDeletingDestination(null);
     }
   };
 
-  const filteredDestinations = destinations.filter((dest) => {
-    const matchesSearch =
-      dest.name.toLowerCase().includes(search.toLowerCase()) ||
-      dest.district.toLowerCase().includes(search.toLowerCase());
-    const matchesCategory = categoryFilter === 'All' || dest.category === categoryFilter;
-    return matchesSearch && matchesCategory;
-  });
+  const [limit, setLimit] = useState(30);
+  const matchesSearch = (d) => `${d.name} ${d.district}`.toLowerCase().includes(search.trim().toLowerCase());
+  const filteredDestinations = destinations.filter((d) => matchesSearch(d) && (!categoryFilter || d.category === categoryFilter));
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Manage Tourist Destinations
-          </h1>
-          <p className="text-slate-500 text-sm mt-0.5">
-            Create, update, and manage destination records in the MongoDB database
-          </p>
-        </div>
-
-        <button
-          onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add New Destination</span>
-        </button>
-      </div>
-
-      {/* Status banner */}
-      {bannerMsg.text && (
-        <div
-          className={`p-4 rounded-2xl border text-sm flex items-center justify-between ${
-            bannerMsg.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-rose-50 border-rose-200 text-rose-800'
-          }`}
-        >
-          <div className="flex items-center gap-2">
-            {bannerMsg.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            ) : (
-              <AlertCircle className="w-5 h-5 text-rose-600" />
-            )}
-            <span className="font-medium">{bannerMsg.text}</span>
-          </div>
-          <button
-            onClick={() => setBannerMsg({ type: '', text: '' })}
-            className="text-slate-400 hover:text-slate-600"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
-      {/* Filter & Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
-        <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter by name or district..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-slate-900 text-xs focus:outline-hidden focus:ring-2 focus:ring-brand-500"
-          />
-        </div>
-
-        <div className="w-full sm:w-auto flex items-center gap-2">
-          <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Category:</span>
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="py-2 px-3 rounded-xl border border-slate-200 text-slate-700 text-xs focus:outline-hidden focus:ring-2 focus:ring-brand-500 bg-white"
-          >
-            <option value="All">All Categories</option>
-            {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* Destinations Table */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
-        {loading ? (
-          <div className="p-8 space-y-4">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <div key={n} className="h-12 bg-slate-100 rounded-xl animate-pulse" />
-            ))}
-          </div>
-        ) : filteredDestinations.length === 0 ? (
-          <div className="p-12 text-center text-slate-500 space-y-2">
-            <p className="font-semibold text-slate-700">No matching destinations found.</p>
-            <p className="text-xs">Try adjusting your search terms or category filter.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600">
-              <thead className="bg-slate-50 text-slate-700 text-xs uppercase tracking-wider font-semibold border-b border-slate-200">
-                <tr>
-                  <th className="py-3.5 px-6">Destination</th>
-                  <th className="py-3.5 px-4">Category</th>
-                  <th className="py-3.5 px-4">District</th>
-                  <th className="py-3.5 px-4">Coordinates</th>
-                  <th className="py-3.5 px-4 text-center">Featured</th>
-                  <th className="py-3.5 px-6 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredDestinations.map((destination) => (
-                  <tr key={destination._id} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={destination.image}
-                          alt=""
-                          className="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200"
-                        />
-                        <div>
-                          <span className="font-bold text-slate-900 block">{destination.name}</span>
-                          <span className="text-xs text-slate-400 line-clamp-1 max-w-xs">
-                            {destination.address}
-                          </span>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700">
-                        {destination.category}
-                      </span>
-                    </td>
-                    <td className="py-4 px-4 font-medium text-slate-800">
-                      {destination.district}
-                    </td>
-                    <td className="py-4 px-4 font-mono text-xs text-slate-500">
-                      {destination.latitude.toFixed(2)}°, {destination.longitude.toFixed(2)}°
-                    </td>
-                    <td className="py-4 px-4 text-center">
-                      {destination.featured ? (
-                        <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded">
-                          YES
-                        </span>
-                      ) : (
-                        <span className="text-slate-400 text-xs">-</span>
-                      )}
-                    </td>
-                    <td className="py-4 px-6 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <a
-                          href={`/destinations/${destination._id}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="p-1.5 text-slate-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
-                          title="View on site"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
-                        <button
-                          onClick={() => openEditModal(destination)}
-                          className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
-                          title="Edit"
-                        >
-                          <Edit2 className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => openDeleteModal(destination)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-                          title="Delete"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+    <div className="page">
+      <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="h1">Places</h1>
+        <div className="flex flex-wrap gap-3 w-full sm:w-auto"><label className="relative flex-1 sm:w-72"><span className="sr-only">Search</span><Search className="w-4 h-4 absolute left-4 top-4 text-slate-500" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name or district" className="field !pl-11 !rounded-full" /></label>
+          <button type="button" onClick={openAddModal} className="btn !min-h-[48px]"><Plus className="w-4 h-4" />Add a place</button></div></div>
+      {bannerMsg.text && <div className="flex"><Note kind={bannerMsg.type === 'success' ? 'ok' : 'error'}>{bannerMsg.text}</Note></div>}
+      <TypeRail places={destinations.filter(matchesSearch)} value={categoryFilter} onChange={setCategoryFilter} />
+      {loading ? <Loading h="h-96" /> : !filteredDestinations.length ? <p className="card text-center text-slate-600 py-12">No places match</p> : (
+        <div className="card !p-2 sm:!p-3"><table className="w-full text-left text-sm">
+          <thead className="text-xs text-slate-500"><tr><th className="py-3 px-3 font-semibold">Place</th><th className="hidden md:table-cell py-3 px-3 font-semibold">District</th><th className="hidden lg:table-cell py-3 px-3 font-semibold text-right">Holds per day</th><th className="py-3 px-3"><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody className="divide-y divide-slate-100">{filteredDestinations.slice(0, limit).map((d) => (
+            <tr key={d._id} className="group">
+              <td className="py-2.5 px-3 max-w-0 w-full md:w-auto md:max-w-[420px]"><button type="button" onClick={() => openEditModal(d)} className="w-full flex items-center gap-4 text-left min-w-0"><Photo p={d} className="w-14 h-14 rounded-2xl shrink-0" icon="w-6 h-6" /><span className="min-w-0"><span className="flex items-center gap-1.5 font-bold text-slate-900 group-hover:underline"><span className="truncate" title={d.name}>{d.name}</span>{d.featured && <Star className="w-3.5 h-3.5 shrink-0 fill-current text-moderate" aria-label="On the home page" />}</span><span className="block text-slate-500 truncate">{d.category}<span className="md:hidden">, {d.district}</span></span></span></button></td>
+              <td className="hidden md:table-cell py-2.5 px-3 text-slate-700">{d.district}</td>
+              <td className="hidden lg:table-cell py-2.5 px-3 text-right tnum">{d.capacity ? <span className="font-semibold text-slate-900">{num(d.capacity)}</span> : <span className="text-slate-500">Not set</span>}</td>
+              <td className="py-2.5 px-3 text-right whitespace-nowrap"><button type="button" title="Edit" onClick={() => openEditModal(d)} className="btn-2 !hidden sm:!inline-flex mr-1"><Edit2 className="w-4 h-4" />Edit</button><More label={`More for ${d.name}`} items={[['See the page', ExternalLink, () => window.open(`/destinations/${d._id}`, '_blank', 'noopener')], ['QR poster', QrCode, () => navigate(`/admin/poster/${d._id}`)], ['Delete', Trash2, () => openDeleteModal(d), true]]} /></td>
+            </tr>))}</tbody>
+        </table></div>)}
+      {filteredDestinations.length > limit && <button type="button" className="btn-2 mx-auto flex" onClick={() => setLimit(limit + 30)}>Show more <span className="tnum">({filteredDestinations.length - limit} left)</span></button>}
 
       {/* Add / Edit Destination Modal */}
       <Modal
         isOpen={isFormModalOpen}
         onClose={() => setIsFormModalOpen(false)}
-        title={editingDestination ? 'Edit Destination Details' : 'Add New Tourist Destination'}
+        title={editingDestination ? 'Edit place' : 'Add a place'}
         maxWidth="max-w-3xl"
       >
         <form onSubmit={handleFormSubmit} className="space-y-4">
           {formError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-high/10 border border-high/10 text-high text-xs font-medium flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{formError}</span>
             </div>
@@ -388,7 +236,7 @@ const ManageDestinations = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1 sm:col-span-2">
-              <label className="text-xs font-semibold text-slate-700">Destination Name *</label>
+              <label className="label">Name</label>
               <input
                 type="text"
                 name="name"
@@ -396,17 +244,17 @@ const ManageDestinations = () => {
                 value={formData.name}
                 onChange={handleFormChange}
                 placeholder="e.g. Thiruvalluvar Statue"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500"
+                className="field"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Category *</label>
+              <label className="label">Type</label>
               <select
                 name="category"
                 value={formData.category}
                 onChange={handleFormChange}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 bg-white"
+                className="field"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -417,7 +265,7 @@ const ManageDestinations = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">District (Tamil Nadu) *</label>
+              <label className="label">District</label>
               <input
                 type="text"
                 name="district"
@@ -425,12 +273,12 @@ const ManageDestinations = () => {
                 value={formData.district}
                 onChange={handleFormChange}
                 placeholder="e.g. Kanyakumari"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500"
+                className="field"
               />
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label className="text-xs font-semibold text-slate-700">Full Address *</label>
+              <label className="label">Address</label>
               <input
                 type="text"
                 name="address"
@@ -438,25 +286,25 @@ const ManageDestinations = () => {
                 value={formData.address}
                 onChange={handleFormChange}
                 placeholder="e.g. Kanyakumari Beach Rd, Kanyakumari, Tamil Nadu 629702"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500"
+                className="field"
               />
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label className="text-xs font-semibold text-slate-700">Description *</label>
+              <label className="label">About</label>
               <textarea
                 name="description"
                 rows="3"
                 required
                 value={formData.description}
                 onChange={handleFormChange}
-                placeholder="Provide a comprehensive historical, architectural, or scenic description of the destination..."
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500"
+                placeholder="What will people see there?"
+                className="field"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Latitude (GPS) *</label>
+              <label className="label">Latitude</label>
               <input
                 type="number"
                 step="any"
@@ -465,12 +313,12 @@ const ManageDestinations = () => {
                 value={formData.latitude}
                 onChange={handleFormChange}
                 placeholder="e.g. 8.0780"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-mono"
+                className="field"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Longitude (GPS) *</label>
+              <label className="label">Longitude</label>
               <input
                 type="number"
                 step="any"
@@ -479,80 +327,95 @@ const ManageDestinations = () => {
                 value={formData.longitude}
                 onChange={handleFormChange}
                 placeholder="e.g. 77.5550"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 font-mono"
+                className="field"
               />
             </div>
 
+            <fieldset className="sm:col-span-2 rounded-3xl bg-slate-100 p-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <legend className="sr-only">Crowd limits</legend>
+              <label><span className="label">Daily capacity</span><input type="number" min="1" name="capacity" value={formData.capacity} onChange={handleFormChange} className="field" /></label>
+              {[['thetaLow', 'Filling up from (%)'], ['thetaHigh', 'Crowded from (%)']].map(([k, t]) => (
+                <label key={k}><span className="label">{t}</span><input type="number" min="5" max="200" required value={Math.round(formData[k] * 100)} onChange={(e) => setFormData((p) => ({ ...p, [k]: e.target.value / 100 }))} className="field" /></label>
+              ))}
+              <label><span className="label">Entry cost (₹)</span><input type="number" min="0" name="entryCost" value={formData.entryCost} onChange={handleFormChange} className="field" /></label>
+              <label className="col-span-2"><span className="label">Opening times for the planner</span><input name="hours" value={formData.hours} onChange={handleFormChange} placeholder="06:00-12:30,16:00-20:30" className="field" /></label>
+              <label className="col-span-2"><span className="label">Who agreed the capacity and limits?</span><input name="capacitySource" maxLength={200} value={formData.capacitySource} onChange={handleFormChange} placeholder="Temple office, 12 Jan 2027" className="field" /></label>
+              <div className="col-span-2 lg:col-span-4"><span className="label">Closed on</span><div className="flex flex-wrap gap-1">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => {
+                const days = String(formData.closedDays || '').split(',').filter(Boolean), on = days.includes(String(i));
+                return <button key={d} type="button" aria-pressed={on} onClick={() => setFormData((p) => ({ ...p, closedDays: (on ? days.filter((x) => x !== String(i)) : [...days, String(i)]).sort().join(',') }))} className={`seg ${on ? 'seg-on' : 'bg-surface'}`}>{d}</button>;
+              })}</div></div>
+            </fieldset>
+
             <div className="space-y-1 sm:col-span-2">
-              <label className="text-xs font-semibold text-slate-700">Primary Cover Image URL *</label>
+              <label className="label">Photo link</label>
               <input
-                type="url"
+                type="text"
                 name="image"
                 required
                 value={formData.image}
                 onChange={handleFormChange}
-                placeholder="https://images.unsplash.com/..."
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500"
+                placeholder="https://… or /places/photo.jpg"
+                className="field"
               />
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label className="text-xs font-semibold text-slate-700">Secondary Images (Comma separated URLs)</label>
+              <label className="label">More photo links, with commas</label>
               <input
                 type="text"
                 name="images"
                 value={formData.images}
                 onChange={handleFormChange}
                 placeholder="https://image1.jpg, https://image2.jpg"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 text-xs"
+                className="field"
               />
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label className="text-xs font-semibold text-slate-700">Facilities (Comma separated)</label>
+              <label className="label">Facilities, with commas</label>
               <input
                 type="text"
                 name="facilities"
                 value={formData.facilities}
                 onChange={handleFormChange}
                 placeholder="Parking, Restrooms, Wheelchair Access, Drinking Water"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 text-xs"
+                className="field"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Operating Hours</label>
+              <label className="label">Opening hours, as shown</label>
               <input
                 type="text"
                 name="openingInfo"
                 value={formData.openingInfo}
                 onChange={handleFormChange}
                 placeholder="6:00 AM - 8:00 PM"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 text-xs"
+                className="field"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Best Time to Visit</label>
+              <label className="label">Best time to visit</label>
               <input
                 type="text"
                 name="bestTimeToVisit"
                 value={formData.bestTimeToVisit}
                 onChange={handleFormChange}
                 placeholder="October to March"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 text-xs"
+                className="field"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Entry Ticket / Fee</label>
+              <label className="label">Entry fee, as shown</label>
               <input
                 type="text"
                 name="entryFee"
                 value={formData.entryFee}
                 onChange={handleFormChange}
                 placeholder="Free Entry / ₹50 for Adult"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 text-xs"
+                className="field"
               />
             </div>
 
@@ -566,25 +429,25 @@ const ManageDestinations = () => {
                 className="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500"
               />
               <label htmlFor="featured" className="text-xs font-semibold text-slate-700 cursor-pointer">
-                Highlight on Home Page (Featured)
+                Show on the home page
               </label>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-3  pt-4">
             <button
               type="button"
               onClick={() => setIsFormModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+              className="btn-2"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={formSubmitting}
-              className="px-6 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm disabled:opacity-60"
+              className="btn"
             >
-              {formSubmitting ? 'Saving...' : editingDestination ? 'Update Destination' : 'Save Destination'}
+              {formSubmitting ? 'Saving…' : editingDestination ? 'Save changes' : 'Add place'}
             </button>
           </div>
         </form>
@@ -594,28 +457,26 @@ const ManageDestinations = () => {
       <Modal
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
-        title="Confirm Destination Deletion"
+        title="Delete this place?"
         maxWidth="max-w-md"
       >
         <div className="space-y-4">
-          <p className="text-sm text-slate-600">
-            Are you sure you want to delete <strong className="text-slate-900">"{deletingDestination?.name}"</strong>? This will permanently remove it from the destination database and clear it from all users' saved favorites.
-          </p>
+          <p className="text-sm text-slate-600"><strong className="text-slate-900">{deletingDestination?.name}</strong> will also leave everyone’s saved places. This cannot be undone.</p>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-3  pt-4">
             <button
               type="button"
               onClick={() => setIsDeleteModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+              className="btn-2"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleDeleteConfirm}
-              className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm"
+              className="btn !bg-[#be123c]"
             >
-              Yes, Delete
+              Delete
             </button>
           </div>
         </div>

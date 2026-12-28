@@ -39,3 +39,9 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Python server
+.venv/
+__pycache__/
+.pytest_cache/
+server/instance/

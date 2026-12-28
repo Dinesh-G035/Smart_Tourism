@@ -1,89 +1,41 @@
-# AI/ML Crowd Prediction & Recommendation Architecture
-## Review 1 & Review 4 Future Integration Specification
-
-### 1. Overview
-The **AI-Based Smart Tourism Management System** incorporates an intelligent microservice layer for crowd forecasting, safety risk prediction, and adaptive destination recommendations. In **Review 0**, the architecture and schema hooks are established; full model training and inference pipelines will be integrated in subsequent reviews.
-
----
-
-### 2. High-Level Integration Architecture
+# How the crowd forecast works
 
 ```
-+-------------------------------------------------------------+
-|                      MERN Client (React)                   |
-|   - Real-time Crowd Indicator (Review 1)                   |
-|   - Smart Route & Less-Crowded Recommender (Review 4)       |
-+------------------------------+------------------------------+
-                               |
-                               v (REST / WebSocket)
-+-------------------------------------------------------------+
-|                     Node.js / Express API                   |
-|   - Authentication & Role Guards                            |
-|   - API Gateway & Ingestion Pipelines                       |
-|   - Aggregates IoT counts & schedules sync                  |
-+------------------------------+------------------------------+
-                               |
-                               v (HTTP / gRPC)
-+-------------------------------------------------------------+
-|               Python AI/ML Service (FastAPI / Flask)        |
-|   - Model Inference Engine (scikit-learn, XGBoost, LSTM)    |
-|   - Feature Engineering Pipeline                            |
-|   - Crowd Density Level Classifier (Low/Moderate/High/Surge)|
-+------------------------------+------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------+
-|                     MongoDB Database                         |
-|   - Destinations, Users, CrowdHistory, Predictions, Alerts   |
-+-------------------------------------------------------------+
+Visitor CSV ─┐
+Weather ─────┼─> SQLite ─> LSTM (PyTorch) ─> 14-day forecast ─> Flask API ─> React
+Holidays ────┘                                     │
+                                                   └─> calmer places, dates and trip plans
 ```
 
----
+## 1. Data
+`server/importer.py` rejects rows with an unknown place, a bad date, a negative count or a repeated day. Unusually high counts are kept and marked, because festivals can cause them.
 
-### 3. Planned AI/ML Datasets & Feature Vectors
+## 2. Model
+`server/forecasting.py`
 
-The crowd prediction model will evaluate:
-1. **Temporal Features**: Day of week, month, hour of day, public holidays, Tamil festival calendar (e.g. Pongal, Chithirai, Karthigai Deepam).
-2. **Weather Features**: Temperature (°C), precipitation (mm), cloud cover, humidity.
-3. **Sensor Counts**: Real-time hourly visitor entry/exit counts from IoT gates.
-4. **Historical Density**: Moving averages over past 7, 30, and 365 days.
+- One LSTM layer with 48 units reads the last 14 days and predicts the next day.
+- That prediction is fed back in to reach 14 days ahead, so later days are less certain.
+- Days are split in time order: 70% training, 15% validation, 15% test. Scaling uses training days only.
+- It is compared with two simple guesses: the same day last week and the same day last year.
+- Measures: MAE, RMSE and MAPE for counts, macro-F1 for crowd levels.
 
----
+## 3. Crowd level
+`occupancy = predicted visitors / daily capacity`
 
-### 4. Future MongoDB Schemas for Review 1 & 4
+| Occupancy | Level | Shown as |
+| --- | --- | --- |
+| below 0.5 | Low | Calm |
+| 0.5 to below 0.8 | Moderate | Filling up |
+| 0.8 and above | High | Crowded |
 
-```javascript
-// CrowdData Collection (Review 1)
-const CrowdDataSchema = new mongoose.Schema({
-  destinationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Destination', required: true },
-  timestamp: { type: Date, default: Date.now },
-  currentCount: { type: Number, required: true },
-  capacityLimit: { type: Number, default: 5000 },
-  densityLevel: { 
-    type: String, 
-    enum: ['Low', 'Moderate', 'High', 'Surge Alert'], 
-    default: 'Moderate' 
-  },
-  sensorSource: { type: String, default: 'ESP32_GATE_01' }
-});
+Admins can change both limits for each place.
 
-// CrowdPrediction Collection (Review 1)
-const PredictionSchema = new mongoose.Schema({
-  destinationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Destination', required: true },
-  forecastTimestamp: { type: Date, required: true },
-  predictedCount: { type: Number, required: true },
-  confidenceScore: { type: Number, min: 0, max: 1 },
-  recommendedVisitTime: { type: String }
-});
-```
+## 4. Suggestions
+`server/crowd.py`
 
----
+`score = 0.5 × interest match − 0.3 × occupancy − 0.2 × distance`
 
-### 5. Review Roadmap
-- **Review 0**: Foundation, MERN Core, Destination CRUD, User Authentication, Favorites, Architecture Design (Current Phase - 30%).
-- **Review 1**: Python FastAPI crowd prediction service with scikit-learn time-series forecasting.
-- **Review 2**: ESP32 + IR bidirectional visitor counting sensor integration.
-- **Review 3**: Tourist safety monitoring, SOS trigger, and emergency geofence alerts.
-- **Review 4**: AI recommendation engine for alternative, less-crowded destinations.
-- **Review 5**: Real-time weather, traffic, and festival intelligence integration.
-- **Review 6**: Comprehensive tourist booking, service provider portals, and end-to-end evaluation.
+Interest match compares the type of place with the one you wanted and with the types you like. Distance is measured from your start city if you set one. Places with an active warning or danger alert are left out. The three weights are starting values and have not been tuned with real users.
+
+## 5. Not built
+Live hourly counts, traffic data and gate sensors. See [ARCHITECTURE_IOT.md](ARCHITECTURE_IOT.md) for the sensor idea, which still describes the earlier Node.js version.

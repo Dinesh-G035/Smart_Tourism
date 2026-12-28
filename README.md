@@ -1,112 +1,128 @@
 # AI-Based Smart Tourism Management System for Crowd Prediction and Tourist Safety
 
-**Final Year Engineering Project — Review 0 (30% Scope Milestone)**
+Final year engineering project. It plans trips in Tamil Nadu from seven answers (from, to, date, time, days, budget, crowd), shows how busy places are likely to be, and handles safety reports. An LSTM forecasts crowds where daily visitor counts exist.
 
----
+**Stack:** React, Tailwind CSS and Chart.js for the website, with MapLibre for the trip map. Flask for the API. SQLite for the database. PyTorch for the LSTM model.
 
-## 📌 Project Overview
-The **AI-Based Smart Tourism Management System** is an intelligent web and hardware platform designed to tackle tourist overcrowding, bottlenecks, and safety hazards at major heritage and scenic destinations across Tamil Nadu.
+## Run it
 
-For **Review 0 (First Review / 30% Foundation)**, the core **MERN (MongoDB, Express, React, Node.js)** application, authentication engine, destination discovery system, administrator CRUD controls, and database structure are completely implemented, while preparing the architectural foundation for subsequent AI/ML crowd forecasting (Review 1) and ESP32 IoT visitor gate telemetry (Review 2).
+You need Python 3.12, Node.js 18 or newer and an internet connection. The commands are for Linux and macOS. On Windows, use WSL.
 
----
+**First time only**, in the project folder:
 
-## 🚀 Review 0 Completed Features (30% Scope)
-
-### 1. Frontend (React.js + Tailwind CSS + Lucide Icons)
-- **Landing Page (`/`)**: Hero search, Tamil Nadu category exploration, featured attractions, and interactive project roadmap.
-- **About Page (`/about`)**: Detailed breakdown of the overcrowding problem, safety vision, system objectives, and stakeholder roles.
-- **Destinations Discovery (`/destinations`)**: Full-text search, district dropdown (Madurai, Nilgiris, Thanjavur, Chennai, etc.), category filter pills, sorting, and active filter reset.
-- **Destination Details (`/destinations/:id`)**: High-resolution image gallery, exact GPS coordinates with map launcher, operating hours, ticket info, visitor facilities, nearby attractions, and an explicit **Future AI Module Preview Banner**.
-- **Tourist Dashboard (`/dashboard`)**: Welcome banner, search shortcuts, wishlist count, and bookmarked destinations preview.
-- **Wishlist & Favorites (`/favorites`)**: Saved destinations with one-click removal and instant synchronization.
-- **Profile (`/profile`)**: Personal details viewer, name/phone editor, and password reset form.
-- **Admin Dashboard (`/admin/dashboard`)**: Real-time aggregate statistics (Total Destinations, Registered Tourists, Wishlist Saves, Category distributions, and Recent feeds).
-- **Destination Management (`/admin/destinations`)**: Complete CRUD operations (Add with image/coordinates, Edit existing, Delete with safety modal).
-- **User Directory (`/admin/users`)**: Searchable tourist registry with contact info, registration timestamps, and favorite counters.
-
-### 2. Backend (Node.js + Express.js REST API)
-- **Authentication**: JWT token generation, bcryptjs password hashing, and user role validation.
-- **REST Endpoints**:
-  - `POST /api/auth/register` — Tourist account registration.
-  - `POST /api/auth/login` — Account login returning JWT token.
-  - `GET /api/auth/me` — Authenticated profile verification.
-  - `GET /api/destinations` — Search, category, district, and sort filtering.
-  - `GET /api/destinations/:id` — Single destination with nearby suggestions.
-  - `POST /api/destinations` — Admin-only destination creation.
-  - `PUT /api/destinations/:id` — Admin-only destination update.
-  - `DELETE /api/destinations/:id` — Admin-only destination deletion.
-  - `GET /api/destinations/admin/stats` — Admin dashboard analytics.
-  - `GET /api/users/profile` & `PUT /api/users/profile` — User profile management.
-  - `GET /api/users/favorites` — Populated wishlist places.
-  - `POST /api/users/favorites/:id` & `DELETE /api/users/favorites/:id` — Bookmark toggling.
-  - `GET /api/users` — Admin tourist registry.
-
-### 3. Database (MongoDB + Mongoose)
-- **Users Collection**: Schema with role guards (`tourist` vs `admin`) and relational ObjectId references for favorites.
-- **Destinations Collection**: Schema storing GPS coordinates, categories, facilities arrays, multi-image galleries, and operational hours.
-- **Seeded Dataset**: 14 authentic Tamil Nadu tourist spots pre-loaded.
-
----
-
-## 🔑 Demonstration Credentials
-
-| Role | Email | Password | Access Level |
-| :--- | :--- | :--- | :--- |
-| **Tourist (Demo)** | `tourist@smarttourism.com` | `tourist123` | Tourist Dashboard, Favorites, Profile, Discovery |
-| **Administrator (Demo)** | `admin@smarttourism.com` | `admin123` | Admin Dashboard, Add/Edit/Delete Destinations, User Registry |
-
-*Quick-fill buttons are provided on the Login page for one-click testing during presentations.*
-
----
-
-## 🛠️ Installation & Setup Instructions
-
-### Prerequisites
-- Node.js (v18+ recommended)
-- MongoDB (Running locally on `127.0.0.1:27017` or configured via `.env`)
-
-### 1. Clone & Seed Database
 ```bash
-# Seed authentic Tamil Nadu dataset & demo accounts
-cd backend
-npm install
-npm run seed
+npm run setup     # install everything
+npm run seed      # create the database and fill it
 ```
 
-### 2. Start Backend Server
+**Every time**, in two terminals:
+
 ```bash
-# In backend directory (Runs on port 5000)
-npm start
+npm run server    # backend on http://localhost:5000
+npm run client    # website on http://localhost:5173
 ```
 
-### 3. Start Frontend Application
-```bash
-# In a new terminal, open frontend directory (Runs on port 5173)
-cd frontend
-npm install
-npm run dev
-```
+Open http://localhost:5173. No keys are needed. After changing or updating the code in `server/`, stop the backend and start it again.
 
-Open `http://localhost:5173` in your browser.
+| If | Do this |
+| --- | --- |
+| Port 5000 is in use | `PORT=5050 npm run server`, then `API_PORT=5050 npm run client` |
+| Seed says the database already exists | Nothing to do, your data is there. To **delete all of it**, accounts and saved trips included, and start again: `cd server && .venv/bin/python seed.py --reset` |
+| You want to run the backend tests | `npm test` (they never touch your database) |
 
----
+| Demo account | Email | Password |
+| --- | --- | --- |
+| Tourist | `tourist@smarttourism.com` | `tourist123` |
+| Admin | `admin@smarttourism.com` | `admin123` |
 
-## 📋 Review Demonstration Workflow
+Remove these accounts before putting the site online.
 
-1. **Public Exploration**: Open `http://localhost:5173` → search for *"Madurai"* or filter by *"Temples"* → open *Meenakshi Amman Temple* details.
-2. **Tourist Registration & Login**: Click *"Sign In"* → use the **Tourist Demo** button → login to view the Tourist Dashboard.
-3. **Wishlist Management**: Browse destinations → click the Heart icon on destinations → open `/favorites` to verify saved places.
-4. **Profile Management**: Navigate to `/profile` → edit name or phone → save changes.
-5. **Admin Capabilities**: Logout → click *"Sign In"* → use the **Admin Demo** button → view `/admin/dashboard` metrics → go to `/admin/destinations` → Add a new destination → Edit it → Delete it → view `/admin/users`.
+## Where the data comes from
 
----
+`npm run seed` fills the database. Nothing is typed in by hand.
 
-## 🗺️ Future Multi-Review Roadmap
+| Data | Comes from |
+| --- | --- |
+| 753 places with positions, opening hours where known, and photo links | `server/data/destinations.json`, `catalog.json`, `facts.json` |
+| Holidays, festivals and 795 official visitor totals | `server/data/official.json` |
+| Travel times between places | `server/data/roads.npz`, read while planning a trip |
+| Two years of weather for the 14 main places | Downloaded from Open-Meteo by the seed command |
+| Map, road lines, most photos, trip weather | Loaded from the internet while the app is used |
 
-- **Review 0 (Current - 30%)**: MERN Web Core, JWT Auth, Destination CRUD, User Wishlists, Database Design, System Architecture.
-- **Review 1 (AI/ML Module)**: Python FastAPI microservice with Scikit-learn crowd forecasting models and temporal festival analysis.
-- **Review 2 (IoT Subsystem)**: ESP32 microcontrollers with bidirectional IR sensors for live entry/exit gate visitor count streaming.
-- **Review 3 (Safety Module)**: Automated SOS distress triggers, geo-fencing danger alerts, and emergency response dispatcher.
-- **Review 4 (AI Recommendation)**: Dynamic alternative itinerary optimizer suggesting less-crowded nearby destinations.
-- **Review 5 & 6 (Full System)**: Weather & traffic live feeds, tourism booking, and final evaluation.
+The database is one file, `server/instance/smart_tourism.db`. Each computer has its own, so accounts, saved trips and crowd answers are not shared between copies. Git ignores `server/instance/` and `server/.env`. If you send the project as a zip, leave both out: they hold user accounts and private keys.
+
+## What it does
+
+| Paper section | In the app |
+| --- | --- |
+| Data collection | Admin → Data: upload daily visitors as CSV, add festivals and tours. Bad rows are listed and left out. |
+| Crowd prediction | LSTM reads 14 days and forecasts the next 14. Each place shows Calm, Filling up or Crowded. |
+| Recommendation | Up to 5 calmer places and 3 calmer dates, scored on what you like, crowd and distance. |
+| Trip planning | 1 to 7 day trips with places, times, best day to start and cost per person. See [docs/TRIP_PLANNER.md](docs/TRIP_PLANNER.md). Saved trips warn you and offer a swap. |
+| Tourist safety | SOS, emergency numbers, problem reports, safety alerts. Location sharing is off by default. |
+| Cleanliness | Ratings appear only after an admin approves them. |
+| Your data | Consent when you register. Download or delete your data from your profile. |
+| Admin | 14-day crowd board, model accuracy against the paper's goals, report queues, CSV downloads. |
+
+SOS alerts reach the admin page of this app. They do not contact the police or an ambulance.
+
+## What is real
+
+| Data | Status |
+| --- | --- |
+| Places | Real: 753 places in all 38 districts. 739 come from Wikidata and Wikipedia, so a place missing there is missing here. |
+| Positions | 65 wrong positions corrected from OpenStreetMap and Wikipedia. 229 of 753 have no reliable second source to compare with. See [TRIP_PLANNER.md](docs/TRIP_PLANNER.md). |
+| Opening hours | Real for 78 places, with the source shown. The other 675 use usual hours for their type, and the plan says to check them. |
+| Trip map | Real streets (OpenFreeMap), hills (Terrain Tiles) and roads (OSRM), all from open data |
+| Weather | Real, from [Open-Meteo](https://open-meteo.com/) |
+| Holidays | Real. Government lists for 2025 and 2026 (gazette) and 2027 (as listed by greytHR) |
+| Festival and school dates | From news reports. Madurai's 2027 Chithirai dates are not included yet. |
+| Visitors per year | Real, with a source link on every place page (`server/data/official.json`). 24 places have their own count, the others show their district. |
+| Visitors per day, capacities, tours, ratings | **None yet.** Nothing is made up. A place says "No forecast" until someone who runs it shares daily counts, and a crowd level also needs an agreed capacity. |
+
+To delete the made-up numbers from an older database: `cd server && .venv/bin/python remove_samples.py`. It makes a backup first.
+
+To add the official figures to a database made before this version: `cd server && .venv/bin/python official.py`. It makes a backup first.
+
+To add opening hours, better photos and corrected positions to an older database: `cd server && .venv/bin/python facts.py`. It makes a backup first, fills only empty hours, and changes only the listed wrong photos, positions and districts.
+
+To add the wider list of places: `cd server && .venv/bin/python catalog.py`. It makes a backup first and leaves existing places alone. `--fetch` downloads the list again.
+
+**How busy is it now?** People at a place answer with one tap: Calm, Filling up or Crowded. No account is needed. The phone's location is checked and not saved, one phone has one voice, and an answer is shown for two hours. Admin → Reports → Crowd now has a QR poster for the gate, a staff link for someone who works there, and a Remove button for false answers. Answers are never saved as visitor counts or used by the LSTM. The order on the place page is: people there, then BestTime, then "Not known yet". Phones share their location only with an `https://` website, so put the site online before printing posters.
+
+**Busy right now (optional).** The place page can show live busyness from [BestTime](https://besttime.app). Copy `server/.env.example` to `server/.env`, add your private key, then run `cd server && .venv/bin/python busy.py` once to find the places. The bar appears only for places BestTime knows: 8 of the 14 main places when checked on 28 December 2026. It shows a percentage of the place's own busiest hour, not a number of people, so it is not saved as a visitor count or used by the LSTM.
+
+The LSTM needs at least 180 days of counts; two years is better. With 14 to 179 days the app repeats the same day last week.
+
+## How accurate is it?
+
+Tested on real daily visitors to Jiuzhaigou Valley, China, 2013 to 2017 (247 test days, lower is better):
+
+| Method | MAE (visitors a day) | MAPE |
+|---|---|---|
+| **LSTM** | **1,385** | **22.9%** |
+| Same day last week | 2,723 | 38.7% |
+| Same day last year | 2,933 | 46.3% |
+
+Run it again with `cd server && .venv/bin/python benchmark_valley.py`. Data: figshare 10.6084/m9.figshare.29095091 (no licence stated, so the file is not copied here).
+
+Tested on real daily visitors to Helsinki zoo, 2017 to 2019 (165 test days the model never saw, lower is better):
+
+| Method | Average error (visitors a day) | MAPE |
+| --- | --- | --- |
+| LSTM | 564 | 83.3% |
+| Same day last week | 749 | 95.9% |
+| **Same day last year** | **467** | **62.7%** |
+
+The LSTM beats last week but **loses to last year** on this data. Accuracy in Tamil Nadu is unknown until real daily counts arrive.
+
+Run it again with `cd server && .venv/bin/python benchmark_zoo.py`. Data: Korkeasaari Zoo, Helsinki, CC BY 4.0.
+
+## Folders
+
+- `server/`: Flask API, database, model, tests
+- `frontend/`: website
+- `docs/`: [requirements check](docs/REQUIREMENTS.md), [test results](docs/TEST_RESULTS.md), [page ideas](docs/UI_CONCEPTS.md) with before and after pictures in `docs/ui/`, how the model works, and a future sensor idea
+- `backend/`: the earlier Node.js and MongoDB version, no longer used
+
+Photos are from Wikimedia Commons. Each place page names the photographer and licence. Photos of the added places load from Wikimedia, so they need internet. Place details are from Wikidata (CC0) and Wikipedia (CC BY-SA 4.0).

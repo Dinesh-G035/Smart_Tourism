@@ -1,266 +1,55 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Filter, MapPin, X, SlidersHorizontal, RefreshCw } from 'lucide-react';
-import api from '../services/api';
+import { Search } from 'lucide-react';
 import DestinationCard from '../components/DestinationCard';
+import TypeRail from '../components/TypeRail';
+import { Loading, Note, Segs } from '../components/ui';
+import { LEVEL, day, live, order, useGet } from '../lib/crowd';
 
-const ALL_CATEGORIES = [
-  'All',
-  'Temples',
-  'Hill Stations',
-  'Beaches',
-  'Historical Places',
-  'Wildlife',
-  'Cultural Places',
-  'Nature',
-  'Festivals/Events',
-];
+const PAGE = 24;
 
 const Destinations = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialSearch = searchParams.get('search') || '';
-  const initialCategory = searchParams.get('category') || 'All';
-  const initialDistrict = searchParams.get('district') || 'All';
+  const [params, setParams] = useSearchParams();
+  const { data, error, loading } = useGet('/destinations');
+  const get = (k) => params.get(k) || '';
+  const [q, setQ] = useState(get('search'));
+  useEffect(() => setQ(params.get('search') || ''), [params]);
+  const set = (k, v) => { const p = new URLSearchParams(params); if (v) p.set(k, v); else p.delete(k); setParams(p, { replace: true }); };
+  const all = data?.destinations || [];
+  const dates = all.find((p) => p.forecast.length)?.forecast.map((f) => f.date) || [];
+  const date = dates.includes(get('date')) ? get('date') : dates[0];
+  const on = (p) => p.forecast.find((f) => f.date === date);
 
-  const [search, setSearch] = useState(initialSearch);
-  const [category, setCategory] = useState(initialCategory);
-  const [district, setDistrict] = useState(initialDistrict);
-  const [sort, setSort] = useState('newest');
+  const level = (p) => (live(p, on(p)) || on(p))?.level;
+  const known = dates.length > 0 || all.some((p) => p.now);
 
-  const [destinations, setDestinations] = useState([]);
-  const [districtsList, setDistrictsList] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  // Sync state with URL params
-  useEffect(() => {
-    setSearch(searchParams.get('search') || '');
-    setCategory(searchParams.get('category') || 'All');
-    setDistrict(searchParams.get('district') || 'All');
-  }, [searchParams]);
-
-  // Fetch destinations
-  const fetchDestinations = async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (search.trim()) params.append('search', search.trim());
-      if (category !== 'All') params.append('category', category);
-      if (district !== 'All') params.append('district', district);
-      if (sort) params.append('sort', sort);
-
-      const res = await api.get(`/destinations?${params.toString()}`);
-      if (res.data.success) {
-        setDestinations(res.data.destinations);
-        if (res.data.districts) {
-          setDistrictsList(res.data.districts);
-        }
-      }
-    } catch (err) {
-      console.error('Error fetching destinations:', err);
-    } finally {
-      setLoading(false);
-    }
+  const fits = (p, skip) => {
+    const w = get('search').toLowerCase();
+    return (!w || `${p.name} ${p.district} ${p.description} ${p.category}`.toLowerCase().includes(w)) && (skip === 'category' || !get('category') || p.category === get('category'))
+      && (skip === 'district' || !get('district') || p.district === get('district')) && (skip === 'level' || !get('level') || level(p) === get('level'));
   };
-
-  useEffect(() => {
-    fetchDestinations();
-  }, [category, district, sort]);
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    updateUrlParams({ search, category, district });
-    fetchDestinations();
-  };
-
-  const updateUrlParams = (newParams) => {
-    const params = new URLSearchParams();
-    if (newParams.search) params.set('search', newParams.search);
-    if (newParams.category && newParams.category !== 'All') params.set('category', newParams.category);
-    if (newParams.district && newParams.district !== 'All') params.set('district', newParams.district);
-    setSearchParams(params);
-  };
-
-  const handleCategorySelect = (cat) => {
-    setCategory(cat);
-    updateUrlParams({ search, category: cat, district });
-  };
-
-  const handleDistrictChange = (dist) => {
-    setDistrict(dist);
-    updateUrlParams({ search, category, district: dist });
-  };
-
-  const resetFilters = () => {
-    setSearch('');
-    setCategory('All');
-    setDistrict('All');
-    setSort('newest');
-    setSearchParams({});
-  };
-
-  const hasActiveFilters = search !== '' || category !== 'All' || district !== 'All';
+  const without = (k) => all.filter((p) => fits(p, k));          // so every filter shows what it would give
+  const shown = all.filter((p) => fits(p)).sort((a, b) => order(a, on(a)) - order(b, on(b)));
+  const [more, setMore] = useState({ key: '', n: PAGE });
+  const key = params.toString();
+  const limit = more.key === key ? more.n : PAGE;
+  const byDistrict = without('district'), byLevel = without('level');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header */}
-      <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Explore Tamil Nadu Destinations
-        </h1>
-        <p className="text-slate-600 text-sm sm:text-base">
-          Browse through {destinations.length} verified destinations across cultural, spiritual, and nature tourism categories.
-        </p>
-      </div>
-
-      {/* Search & Filter Bar */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-grow">
-            <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by destination name, city, or keywords..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch('');
-                  updateUrlParams({ search: '', category, district });
-                }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-
-          {/* District dropdown */}
-          <div className="w-full sm:w-56">
-            <select
-              value={district}
-              onChange={(e) => handleDistrictChange(e.target.value)}
-              className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 text-slate-700 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 bg-white"
-            >
-              <option value="All">All Districts (Tamil Nadu)</option>
-              {districtsList.map((dist) => (
-                <option key={dist} value={dist}>
-                  {dist}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Sort dropdown */}
-          <div className="w-full sm:w-44">
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 text-slate-700 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500 bg-white"
-            >
-              <option value="newest">Newest First</option>
-              <option value="name-asc">Name (A to Z)</option>
-              <option value="name-desc">Name (Z to A)</option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shrink-0 shadow-xs flex items-center justify-center gap-1.5"
-          >
-            <Search className="w-4 h-4" />
-            <span>Search</span>
-          </button>
-        </form>
-
-        {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 pt-2 text-xs scrollbar-none">
-          <span className="text-slate-400 font-semibold uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
-            <Filter className="w-3.5 h-3.5" /> Category:
-          </span>
-          {ALL_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => handleCategorySelect(cat)}
-              className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition-all ${
-                category === cat
-                  ? 'bg-brand-600 text-white shadow-xs'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Active Filters Bar */}
-        {hasActiveFilters && (
-          <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
-            <div className="flex items-center gap-2 text-slate-600">
-              <span className="font-semibold">Active filters:</span>
-              {search && (
-                <span className="bg-brand-50 text-brand-700 px-2 py-0.5 rounded-md border border-brand-200">
-                  Search: "{search}"
-                </span>
-              )}
-              {category !== 'All' && (
-                <span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md border border-emerald-200">
-                  {category}
-                </span>
-              )}
-              {district !== 'All' && (
-                <span className="bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded-md border border-cyan-200">
-                  {district}
-                </span>
-              )}
-            </div>
-
-            <button
-              onClick={resetFilters}
-              className="text-slate-500 hover:text-rose-600 font-medium flex items-center gap-1 transition-colors"
-            >
-              <RefreshCw className="w-3 h-3" />
-              Reset All
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Grid of destinations */}
-      {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div key={n} className="h-80 bg-slate-200 rounded-2xl animate-pulse" />
-          ))}
-        </div>
-      ) : destinations.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 space-y-4 max-w-lg mx-auto">
-          <div className="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-            <Search className="w-8 h-8" />
-          </div>
-          <h3 className="text-lg font-bold text-slate-900">No destinations found</h3>
-          <p className="text-sm text-slate-500">
-            No tourist spots matched your current search and filter criteria. Try resetting filters to explore all destinations.
-          </p>
-          <button
-            onClick={resetFilters}
-            className="px-4 py-2 bg-brand-600 text-white text-sm font-semibold rounded-xl hover:bg-brand-700 transition-colors"
-          >
-            Clear Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {destinations.map((destination) => (
-            <DestinationCard key={destination._id} destination={destination} />
-          ))}
-        </div>
-      )}
+    <div className="page">
+      <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="h1">Places</h1>
+        <div className="flex flex-wrap gap-3 w-full sm:w-auto">
+          <label className="relative flex-1 sm:w-72"><span className="sr-only">Search</span><Search className="w-4 h-4 absolute left-4 top-4 text-slate-500" /><input value={q} onChange={(e) => { setQ(e.target.value); set('search', e.target.value.trim()); }} placeholder="Search places" className="field !pl-11 !rounded-full" /></label>
+          <select aria-label="District" value={get('district')} onChange={(e) => set('district', e.target.value)} className="field !w-auto max-w-[180px] !rounded-full font-semibold"><option value="">All districts</option>{(data?.districts || []).map((c) => <option key={c} value={c}>{c} ({byDistrict.filter((p) => p.district === c).length})</option>)}</select>
+          {dates.length > 0 && <select aria-label="Day" value={date || ''} onChange={(e) => set('date', e.target.value)} className="field !w-auto !rounded-full font-semibold">{dates.map((d, i) => <option key={d} value={d}>{i ? day(d) : `Today, ${day(d, { day: 'numeric', month: 'short' })}`}</option>)}</select>}
+        </div></div>
+      <TypeRail places={without('category')} value={get('category')} onChange={(v) => set('category', v)} />
+      {known && <div className="flex"><Segs label="Crowd level" value={get('level')} onChange={(v) => set('level', v)} options={[['', 'All', byLevel.length], ...Object.keys(LEVEL).map((k) => [k, LEVEL[k].word, byLevel.filter((p) => level(p) === k).length])]} /></div>}
+      <Note>{error}</Note>
+      {loading ? <Loading /> : shown.length ? <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">{shown.slice(0, limit).map((p) => <DestinationCard key={p._id} destination={p} date={date} />)}</div>
+        : !error && <div className="card text-center space-y-4 py-14"><p className="h2">No places match</p><button className="btn" type="button" onClick={() => setParams({})}>Clear filters</button></div>}
+      {!loading && shown.length > limit && <button type="button" className="btn-2 mx-auto flex" onClick={() => setMore({ key, n: limit + PAGE })}>Show more <span className="tnum">({shown.length - limit} left)</span></button>}
     </div>
   );
 };
-
 export default Destinations;

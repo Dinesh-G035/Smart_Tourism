@@ -1,272 +1,41 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Compass, Database, Flag, Heart, LayoutDashboard, LogOut, Map, MapPin, Moon, Route, ShieldAlert, Sun, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { 
-  Compass, 
-  MapPin, 
-  Heart, 
-  User, 
-  LogOut, 
-  LayoutDashboard, 
-  ShieldCheck, 
-  Menu, 
-  X, 
-  Sparkles,
-  Layers,
-  Users
-} from 'lucide-react';
 
 const Navbar = () => {
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isAdmin, logout } = useAuth();
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate('/');
-    setMobileMenuOpen(false);
+  const flip = () => {
+    document.documentElement.classList.toggle('dark', !dark);
+    localStorage.setItem('theme', dark ? 'light' : 'dark');
+    setDark(!dark);
   };
-
-  const navLinkClass = ({ isActive }) =>
-    `px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${
-      isActive
-        ? 'text-brand-700 bg-brand-50 font-semibold shadow-xs'
-        : 'text-slate-600 hover:text-brand-600 hover:bg-slate-100/60'
-    }`;
-
+  const links = isAdmin
+    ? [['/admin/dashboard', 'Overview', LayoutDashboard], ['/admin/data', 'Data', Database], ['/admin/reports', 'Reports', Flag], ['/admin/destinations', 'Places', MapPin], ['/admin/users', 'People', Users]]
+    : [['/trips', 'Plan', Route], ...(user ? [['/dashboard', 'Crowd map', Map]] : []), ['/destinations', 'Places', Compass], ['/safety', 'Safety', ShieldAlert], ...(user ? [['/favorites', 'Saved', Heart]] : [])];
+  const round = 'w-11 h-11 grid place-items-center rounded-full text-slate-600 hover:bg-slate-100 transition-colors';
   return (
-    <header className="sticky top-0 z-40 glass-nav transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Brand Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-              <Compass className="w-5 h-5 animate-spin-slow" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-bold tracking-tight text-slate-900 leading-tight">
-                Smart<span className="text-brand-600">Tourism</span>
-              </span>
-              <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400">
-                Crowd & Safety AI
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
-            <NavLink to="/" className={navLinkClass}>
-              Home
-            </NavLink>
-            <NavLink to="/destinations" className={navLinkClass}>
-              <MapPin className="w-4 h-4" />
-              Destinations
-            </NavLink>
-            <NavLink to="/about" className={navLinkClass}>
-              About Project
-            </NavLink>
-
-            {isAuthenticated && !isAdmin && (
-              <>
-                <NavLink to="/dashboard" className={navLinkClass}>
-                  <LayoutDashboard className="w-4 h-4" />
-                  Dashboard
-                </NavLink>
-                <NavLink to="/favorites" className={navLinkClass}>
-                  <Heart className="w-4 h-4" />
-                  Favorites
-                </NavLink>
-              </>
-            )}
-
-            {isAuthenticated && isAdmin && (
-              <>
-                <NavLink to="/admin/dashboard" className={navLinkClass}>
-                  <LayoutDashboard className="w-4 h-4" />
-                  Admin Panel
-                </NavLink>
-                <NavLink to="/admin/destinations" className={navLinkClass}>
-                  <Layers className="w-4 h-4" />
-                  Manage Places
-                </NavLink>
-                <NavLink to="/admin/users" className={navLinkClass}>
-                  <Users className="w-4 h-4" />
-                  Users
-                </NavLink>
-              </>
-            )}
-          </nav>
-
-          {/* Right Action buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            {isAuthenticated ? (
-              <div className="flex items-center gap-3">
-                <Link
-                  to="/profile"
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-sm font-medium transition-colors border border-slate-200"
-                >
-                  <div className="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold">
-                    {user?.name?.charAt(0) || 'U'}
-                  </div>
-                  <span className="max-w-[120px] truncate">{user?.name}</span>
-                  {isAdmin && (
-                    <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded">
-                      ADMIN
-                    </span>
-                  )}
-                </Link>
-
-                <button
-                  onClick={handleLogout}
-                  className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-                  title="Logout"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/login"
-                  className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-slate-100/80 rounded-lg transition-all"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/register"
-                  className="px-4 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm shadow-brand-600/20 hover:shadow-md transition-all flex items-center gap-1.5"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  Get Started
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="flex md:hidden items-center">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+    <>
+      <header className="print:hidden sticky top-0 z-40 bg-surface/80 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3">
+          <Link to="/" className="flex items-center gap-2.5 font-extrabold text-lg text-slate-900"><span className="w-10 h-10 rounded-2xl bg-action text-white grid place-items-center"><Compass className="w-5 h-5" /></span>Smart Tourism</Link>
+          <nav className="hidden lg:flex gap-1 p-1 rounded-full bg-slate-100" aria-label="Main">{links.map(([to, text]) => <NavLink key={to} to={to} className={({ isActive }) => `flex items-center min-h-[40px] px-4 rounded-full text-sm font-semibold transition-colors ${isActive ? 'bg-raised text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>{text}</NavLink>)}</nav>
+          <div className="flex items-center justify-end gap-1">
+            <button type="button" onClick={flip} aria-label={dark ? 'Use light theme' : 'Use dark theme'} className={round}>{dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
+            {user ? <>
+              <Link to="/profile" aria-label="Your profile" title={user.name} className={round}><span className="w-9 h-9 rounded-full bg-brand-100 text-brand-700 grid place-items-center text-sm font-bold">{user.name[0]}</span></Link>
+              <button type="button" onClick={() => { logout(); navigate('/'); }} aria-label="Sign out" title="Sign out" className={`${round} !hidden lg:!grid`}><LogOut className="w-5 h-5" /></button>
+            </> : <Link to="/login" className="btn !rounded-full">Sign in</Link>}
           </div>
         </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 bg-white/95 px-4 pt-2 pb-6 space-y-2 backdrop-blur-md">
-          <NavLink
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Home
-          </NavLink>
-          <NavLink
-            to="/destinations"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Destinations
-          </NavLink>
-          <NavLink
-            to="/about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-          >
-            About Project
-          </NavLink>
-
-          {isAuthenticated && !isAdmin && (
-            <>
-              <NavLink
-                to="/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Dashboard
-              </NavLink>
-              <NavLink
-                to="/favorites"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-              >
-                My Favorites
-              </NavLink>
-            </>
-          )}
-
-          {isAuthenticated && isAdmin && (
-            <>
-              <NavLink
-                to="/admin/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Admin Dashboard
-              </NavLink>
-              <NavLink
-                to="/admin/destinations"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Manage Destinations
-              </NavLink>
-              <NavLink
-                to="/admin/users"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Manage Users
-              </NavLink>
-            </>
-          )}
-
-          {isAuthenticated && (
-            <NavLink
-              to="/profile"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
-            >
-              My Profile ({user?.name})
-            </NavLink>
-          )}
-
-          <div className="pt-4 border-t border-slate-100 flex flex-col gap-2">
-            {isAuthenticated ? (
-              <button
-                onClick={handleLogout}
-                className="w-full text-left px-3 py-2 text-rose-600 font-semibold rounded-lg hover:bg-rose-50 flex items-center gap-2"
-              >
-                <LogOut className="w-4 h-4" />
-                Logout
-              </button>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 font-semibold text-slate-700 bg-slate-100 rounded-lg"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/register"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 font-semibold text-white bg-brand-600 rounded-lg"
-                >
-                  Create Account
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-    </header>
+      </header>
+      {/* phones: the same links within reach of the thumb */}
+      <nav aria-label="Main" className="print:hidden lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/90 backdrop-blur-xl flex justify-around px-2 pt-1.5 pb-[max(.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-16px_rgb(15_23_42/.35)]">
+        {links.map(([to, text, Icon]) => <NavLink key={to} to={to} className={({ isActive }) => `flex-1 max-w-[96px] min-h-[52px] flex flex-col items-center justify-center gap-1 rounded-2xl text-[11px] font-semibold ${isActive ? 'text-brand-600' : 'text-slate-500'}`}>{({ isActive }) => <><Icon className="w-[22px] h-[22px]" strokeWidth={isActive ? 2.4 : 1.8} />{text}</>}</NavLink>)}
+      </nav>
+    </>
   );
 };
-
 export default Navbar;
