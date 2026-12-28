@@ -6,7 +6,28 @@ Final year engineering project. It plans trips in Tamil Nadu from seven answers 
 
 ## Run it
 
-You need Python 3.12, Node.js 18 or newer and an internet connection. The commands below are for Linux and macOS. For Windows, see [Windows](#windows).
+### With Docker
+
+The shortest way, the same on Windows, macOS and Linux. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/), or Docker with Compose 2.24 or newer, then run this in the project folder:
+
+```bash
+docker compose up --build -d
+```
+
+Open http://localhost:8080. The first start takes a few minutes and fills the database by itself.
+
+| To | Run |
+| --- | --- |
+| Stop it, keeping the data | `docker compose down` |
+| Update after changing the code | `docker compose up --build -d` |
+| See what the backend says | `docker compose logs -f server` |
+| Use another port | Put `WEB_PORT=9000` in a file named `.env` next to `docker-compose.yml` |
+
+The database lives in a Docker volume, separate from `server/instance/`. `docker compose down -v` **deletes it**, accounts and saved trips included. The site opens only on your own computer. Your BestTime key is read from `server/.env` if that file exists and is never copied into the image.
+
+### Without Docker
+
+You need Python 3.12, Node.js 18 or newer and an internet connection. These commands are for Linux and macOS. For Windows, see [Windows](#windows).
 
 **First time only**, in the project folder:
 
@@ -54,7 +75,7 @@ npm run dev
 | If | Do this |
 | --- | --- |
 | Port 5000 is in use | `PORT=5050 npm run server`, then `API_PORT=5050 npm run client` |
-| Seed says the database already exists | Nothing to do, your data is there. To **delete all of it**, accounts and saved trips included, and start again: `cd server && .venv/bin/python seed.py --reset` |
+| Seed says the database already has data | Nothing to do, your data is there. To **delete all of it**, accounts and saved trips included, and start again: `cd server && .venv/bin/python seed.py --reset` |
 | You want to run the backend tests | `npm test` (they never touch your database) |
 
 | Demo account | Email | Password |

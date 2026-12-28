@@ -2,6 +2,7 @@
 
     python seed.py            first run
     python seed.py --reset    delete everything and start again
+    python seed.py --if-empty   fill only an empty database, for Docker
 """
 import json
 import sys
@@ -23,12 +24,12 @@ COST = {"Group of Monuments": 40, "Nilgiri": 205, "Kodaikanal": 150, "Mudumalai"
 
 def main():
     path = db.INSTANCE / "smart_tourism.db"
-    if path.exists():
-        if "--reset" not in sys.argv:
-            sys.exit(f"{path} already exists. Use --reset to delete it and start again.")
+    if "--reset" in sys.argv:
         for f in ("smart_tourism.db", "model.pt"):
             (db.INSTANCE / f).unlink(missing_ok=True)
     con = db.connect()
+    if con.execute("SELECT COUNT(*) FROM destinations").fetchone()[0]:      # an empty file, left by a run that stopped, is simply filled
+        sys.exit(0 if "--if-empty" in sys.argv else f"{path} already has data. Use --reset to delete it and start again.")
     today = date.today(); last = today - timedelta(days=1); first = today - timedelta(days=730)
     events = official.calendar(first, date(today.year + 1, 12, 31))
     con.executemany("INSERT INTO calendar_events(date,name,kind,district) VALUES(?,?,?,?)", events)

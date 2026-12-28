@@ -1,0 +1,33 @@
+# docker compose up --build -d   then open http://localhost:8080
+name: smart-tourism
+
+services:
+  server:
+    build: ./server
+    restart: unless-stopped
+    env_file:
+      - path: ./server/.env      # optional: BESTTIME_KEY and the other settings in .env.example
+        required: false
+    environment:
+      SMART_TOURISM_DATA: /data
+    volumes:
+      - data:/data               # database, trained model and login key
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/api/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 180s         # the first start also fills the database
+      start_interval: 2s
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"      # this computer only
+    depends_on:
+      server:
+        condition: service_healthy
+
+volumes:
+  data:
