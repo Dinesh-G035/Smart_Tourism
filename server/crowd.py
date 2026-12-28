@@ -22,7 +22,7 @@ RELATED = {
     "Beaches": {"Nature"},
 }
 ROAD = 1.3                          # road km for each straight-line km, where the real road distance is not known
-CITIES = json.loads((Path(__file__).parent / "data/cities.json").read_text())       # start cities
+CITIES = json.loads((Path(__file__).parent / "data/cities.json").read_text(encoding="utf-8"))       # start cities
 HOURS = re.compile(r"^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$")
 
 

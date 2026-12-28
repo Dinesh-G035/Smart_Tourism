@@ -12,7 +12,7 @@ from pathlib import Path
 
 import db
 
-DATA = json.loads((Path(__file__).parent / "data/facts.json").read_text())
+DATA = json.loads((Path(__file__).parent / "data/facts.json").read_text(encoding="utf-8"))
 DAYS = ("Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays")
 
 

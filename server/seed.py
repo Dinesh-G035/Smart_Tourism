@@ -32,7 +32,7 @@ def main():
     today = date.today(); last = today - timedelta(days=1); first = today - timedelta(days=730)
     events = official.calendar(first, date(today.year + 1, 12, 31))
     con.executemany("INSERT INTO calendar_events(date,name,kind,district) VALUES(?,?,?,?)", events)
-    dests = json.loads((Path(__file__).parent / "data/destinations.json").read_text())
+    dests = json.loads((Path(__file__).parent / "data/destinations.json").read_text(encoding="utf-8"))
 
     def fetch(d):
         try:

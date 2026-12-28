@@ -52,7 +52,7 @@ def secret():
     if not path.exists():
         db.INSTANCE.mkdir(parents=True, exist_ok=True)
         path.write_text(secrets.token_hex(32)); path.chmod(0o600)
-    return path.read_text()
+    return path.read_text(encoding="utf-8")
 
 
 def con():
@@ -831,7 +831,7 @@ def overview():
     n = lambda q: db.one(con(), "SELECT COUNT(*) n FROM " + q)["n"]
     bench = [Path(__file__).parent / f"data/benchmark_{k}.json" for k in ("valley", "zoo")]
     speed = sorted(_times)
-    return ok(places=places(order="name"), yearly=[str(r["id"]) for r in db.rows(con(), "SELECT DISTINCT destination_id id FROM official_counts WHERE scope='place'")], suggestions=suggestion_quality(), speed={"p95": round(speed[int(len(speed) * .95)], 3), "n": len(speed)} if speed else None, realChecks=[json.loads(b.read_text()) for b in bench if b.exists()], model=metrics, trainedAt=trained_at, lastRun=last,
+    return ok(places=places(order="name"), yearly=[str(r["id"]) for r in db.rows(con(), "SELECT DISTINCT destination_id id FROM official_counts WHERE scope='place'")], suggestions=suggestion_quality(), speed={"p95": round(speed[int(len(speed) * .95)], 3), "n": len(speed)} if speed else None, realChecks=[json.loads(b.read_text(encoding="utf-8")) for b in bench if b.exists()], model=metrics, trainedAt=trained_at, lastRun=last,
               counts={"tourists": n("users WHERE role='tourist'"), "sos": n("sos_events WHERE status='open'"),
                       "incidents": n("incident_reports WHERE status IN('new','reviewing')"), "feedback": n("feedback WHERE status='pending'")})
 

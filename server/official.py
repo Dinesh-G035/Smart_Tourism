@@ -12,7 +12,7 @@ from pathlib import Path
 
 import db
 
-DATA = json.loads((Path(__file__).parent / "data/official.json").read_text())
+DATA = json.loads((Path(__file__).parent / "data/official.json").read_text(encoding="utf-8"))
 OLD_NAMES = ["New Year's Day", "Republic Day", "Tamil New Year", "May Day", "Independence Day", "Gandhi Jayanti", "Christmas", "Pongal", "Pongal holidays", "Deepavali",
              "Vinayagar Chaturthi", "Ayudha Puja", "Summer school holidays", "Quarterly school holidays", "Half-yearly school holidays", "[Sample dates] Chithirai festival"]
 

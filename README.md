@@ -6,7 +6,7 @@ Final year engineering project. It plans trips in Tamil Nadu from seven answers 
 
 ## Run it
 
-You need Python 3.12, Node.js 18 or newer and an internet connection. The commands are for Linux and macOS. On Windows, use WSL.
+You need Python 3.12, Node.js 18 or newer and an internet connection. The commands below are for Linux and macOS. For Windows, see [Windows](#windows).
 
 **First time only**, in the project folder:
 
@@ -23,6 +23,33 @@ npm run client    # website on http://localhost:5173
 ```
 
 Open http://localhost:5173. No keys are needed. After changing or updating the code in `server/`, stop the backend and start it again.
+
+### Windows
+
+Use Command Prompt or PowerShell. **First time only**, in the project folder:
+
+```bat
+cd server
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python seed.py
+cd ..\frontend
+npm install
+```
+
+**Every time**, in two terminals opened in the project folder:
+
+```bat
+cd server
+.venv\Scripts\python app.py
+```
+
+```bat
+cd frontend
+npm run dev
+```
+
+### If something goes wrong
 
 | If | Do this |
 | --- | --- |

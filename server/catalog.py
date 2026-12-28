@@ -255,15 +255,15 @@ def tidy(items):
 
 
 def save(items):
-    FILE.write_text(json.dumps(tidy(items), indent=0, ensure_ascii=False))
-    return json.loads(FILE.read_text())
+    FILE.write_text(json.dumps(tidy(items), indent=0, ensure_ascii=False), encoding="utf-8")
+    return json.loads(FILE.read_text(encoding="utf-8"))
 
 
 def add(con):
     """Add every catalogue place that is not in the database yet. Nothing already there changes."""
     ids = {r["wikidata"] for r in db.rows(con, "SELECT wikidata FROM destinations WHERE wikidata<>''")}
     names = {(r["name"].lower(), r["district"]) for r in db.rows(con, "SELECT name,district FROM destinations")}
-    new = [x for x in json.loads(FILE.read_text()) if x["wikidata"] not in ids and (x["name"].lower(), x["district"]) not in names]
+    new = [x for x in json.loads(FILE.read_text(encoding="utf-8")) if x["wikidata"] not in ids and (x["name"].lower(), x["district"]) not in names]
     con.executemany("""INSERT INTO destinations(name,description,category,district,address,latitude,longitude,image,image_credit,images,wikidata,info_url)
         VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""", [(x["name"], x["description"], x["category"], x["district"], f"{x['district']} district, Tamil Nadu", x["latitude"], x["longitude"],
         x["image"] or NO_PHOTO, json.dumps(x["credit"], ensure_ascii=False), json.dumps([x["image"] or NO_PHOTO]), x["wikidata"], x["info"]) for x in new])
@@ -275,7 +275,7 @@ if __name__ == "__main__":
     if "--fetch" in sys.argv:
         t = time.time(); got = save(extras() + fetch()); print(len(got), "places,", sum(not x["image"] for x in got), "without a photo,", round(time.time() - t), "s")
     elif "--extra" in sys.argv:
-        print(len(save(extras() + json.loads(FILE.read_text()))), "places")
+        print(len(save(extras() + json.loads(FILE.read_text(encoding="utf-8")))), "places")
     else:
         import official
         c = db.connect()

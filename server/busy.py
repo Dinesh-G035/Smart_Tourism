@@ -41,7 +41,7 @@ def setting(name, default=""):
     if name in os.environ:
         return os.environ[name].strip()
     path = Path(__file__).parent / ".env"
-    for line in path.read_text().splitlines() if path.exists() else []:
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
         k, _, v = line.partition("=")
         if k.strip() == name:
             return v.strip().strip("'\"") or default

@@ -58,13 +58,13 @@ def roads():
 @lru_cache(1)
 def interest_data():
     f = DATA / "interest.json"
-    return json.loads(f.read_text())["views"] if f.exists() else {}
+    return json.loads(f.read_text(encoding="utf-8"))["views"] if f.exists() else {}
 
 
 @lru_cache(1)
 def climate_data():
     f = DATA / "climate.json"
-    return json.loads(f.read_text()) if f.exists() else {"spots": [], "height": {}}
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"spots": [], "height": {}}
 
 
 def key(p):

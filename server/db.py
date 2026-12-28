@@ -117,7 +117,7 @@ def upgrade(con):
             if "duplicate column" not in str(e):     # another request upgraded it first
                 raise
         if col == "hours":
-            for d in json.loads((Path(__file__).parent / "data/destinations.json").read_text()):
+            for d in json.loads((Path(__file__).parent / "data/destinations.json").read_text(encoding="utf-8")):
                 con.execute("UPDATE destinations SET hours=? WHERE name=? AND hours=''", (d["hours"], d["name"]))
     con.commit()
 
